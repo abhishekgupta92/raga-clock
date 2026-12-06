@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<!--
+  Play feature graphic, 1024x500. Rendered to PNG with:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless=new --disable-gpu --hide-scrollbars \
+      --window-size=1024,500 --screenshot=feature-graphic.png \
+      --default-background-color=0 feature-graphic.html
+
+  Deliberately uses the app's own visual language — the dusk sky, the crescent,
+  the layered horizon — rather than a screenshot collage. Play crops this
+  differently across surfaces, so nothing important sits near an edge.
+-->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 500px; overflow: hidden; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #0d0d10;
+    position: relative;
+  }
+  .sky {
+    position: absolute; inset: 0;
+    background: linear-gradient(170deg, #2b1b52 0%, #7a2412 48%, #ff7241 78%, #ffc59e 100%);
+  }
+  .stars { position: absolute; inset: 0; }
+  .star { position: absolute; background: #ffd9b8; border-radius: 50%; }
+  .moon { position: absolute; left: 756px; top: 48px; }
+  .glow {
+    position: absolute; left: 782px; top: 74px;
+    width: 104px; height: 104px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,213,170,0.40) 0%, rgba(255,213,170,0) 68%);
+    transform: scale(2.6);
+  }
+  .ridge { position: absolute; left: 0; right: 0; bottom: 0; }
+  .copy {
+    position: absolute; left: 64px; top: 150px;
+    color: #fff;
+  }
+  h1 {
+    font-size: 72px; font-weight: 800; letter-spacing: -2px;
+    line-height: 1; text-shadow: 0 3px 28px rgba(0,0,0,0.5);
+  }
+  p {
+    margin-top: 18px; font-size: 25px; font-weight: 500;
+    color: rgba(255,255,255,0.93); max-width: 560px; line-height: 1.35;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.55);
+  }
+  .by {
+    position: absolute; left: 66px; bottom: 36px;
+    font-size: 16px; letter-spacing: 2.6px; text-transform: uppercase;
+    color: rgba(255,255,255,0.72); font-weight: 700;
+  }
+</style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="stars" id="stars"></div>
+  <div class="glow"></div>
+  <svg class="moon" width="160" height="160" viewBox="0 0 160 160">
+    <defs>
+      <mask id="crescent">
+        <rect width="160" height="160" fill="#fff" />
+        <circle cx="106" cy="62" r="52" fill="#000" />
+      </mask>
+    </defs>
+    <circle cx="78" cy="78" r="52" fill="#ffe9d2" mask="url(#crescent)" />
+  </svg>
+
+  <svg class="ridge" width="1024" height="250" viewBox="0 0 1024 250" preserveAspectRatio="none">
+    <path d="M0,250 L0,150 Q150,96 300,142 Q470,196 640,124 Q820,48 1024,116 L1024,250 Z"
+          fill="#3a1410" opacity="0.62" />
+    <path d="M0,250 L0,196 Q180,150 360,192 Q560,240 760,182 Q900,142 1024,176 L1024,250 Z"
+          fill="#0d0d10" opacity="0.88" />
+  </svg>
+
+  <div class="copy">
+    <h1>Raga Clock</h1>
+    <p>The Hindustani classical raga for the hour you&rsquo;re actually in.</p>
+  </div>
+
+  <div class="by">Navgurukul</div>
+
+<script>
+  // Deterministic scatter so the graphic is reproducible run to run.
+  let seed = 20261206;
+  const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 46; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const r = 1 + rand() * 2.1;
+    s.style.width = s.style.height = r.toFixed(2) + 'px';
+    s.style.left = (rand() * 1024).toFixed(1) + 'px';
+    s.style.top = (rand() * 215).toFixed(1) + 'px';
+    s.style.opacity = (0.25 + rand() * 0.6).toFixed(2);
+    stars.appendChild(s);
+  }
+</script>
+</body>
+</html>
