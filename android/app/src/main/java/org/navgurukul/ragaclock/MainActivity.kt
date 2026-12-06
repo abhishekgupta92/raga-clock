@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PlayCircleOutline
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
@@ -82,7 +83,12 @@ private fun RagaClockRoot(vm: MainViewModel = viewModel()) {
         }
 
         Scaffold(
+            // The background is painted by the gradient below, so the Scaffold
+            // itself is transparent — but contentColorFor(Transparent) resolves
+            // to Unspecified, which left every unstyled Text black on black.
+            // The content colour has to be set explicitly.
             containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,
             bottomBar = {
                 Column {
                     // The docked mini player keeps the current recording one tap

@@ -1,8 +1,19 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+}
+
+// Release signing is read from keystore.properties, which is gitignored and
+// never committed. Without it the release build is simply unsigned, so a
+// missing keystore cannot silently produce an unsignable artifact.
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val hasKeystore = keystorePropertiesFile.exists()
+val keystoreProperties = Properties().apply {
+    if (hasKeystore) keystorePropertiesFile.inputStream().use { load(it) }
 }
 
 android {
@@ -19,15 +30,6 @@ android {
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("en")
-    }
-
-    // Release signing is read from keystore.properties, which is gitignored and
-    // never committed. Without it the release build is simply unsigned, so a
-    // missing keystore cannot silently produce an unsignable artifact.
-    val keystorePropertiesFile = rootProject.file("keystore.properties")
-    val hasKeystore = keystorePropertiesFile.exists()
-    val keystoreProperties = java.util.Properties().apply {
-        if (hasKeystore) keystorePropertiesFile.inputStream().use { load(it) }
     }
 
     signingConfigs {

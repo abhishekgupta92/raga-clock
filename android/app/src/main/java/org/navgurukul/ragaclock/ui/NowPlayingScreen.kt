@@ -99,7 +99,11 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
                 Spacer(Modifier.height(12.dp))
             }
 
-            Text(track.title, style = MaterialTheme.typography.headlineLarge)
+            Text(
+                track.title,
+                style = MaterialTheme.typography.headlineLarge,
+                color = Color.White,
+            )
             Spacer(Modifier.height(4.dp))
             Text(track.credit, style = MaterialTheme.typography.bodyLarge, color = TextMuted)
 
