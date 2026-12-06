@@ -1,4 +1,4 @@
-package org.navgurukul.ragaclock.ui
+package org.navgurukul.raga.ui
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.Modifier

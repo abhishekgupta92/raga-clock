@@ -1,10 +1,10 @@
 # kotlinx.serialization keeps its serializers on the companion; R8 needs telling.
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.**
--keepclassmembers class org.navgurukul.ragaclock.data.** {
+-keepclassmembers class org.navgurukul.raga.data.** {
     *** Companion;
 }
--keepclasseswithmembers class org.navgurukul.ragaclock.data.** {
+-keepclasseswithmembers class org.navgurukul.raga.data.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 

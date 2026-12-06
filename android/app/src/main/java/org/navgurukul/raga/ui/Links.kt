@@ -1,4 +1,4 @@
-package org.navgurukul.ragaclock.ui
+package org.navgurukul.raga.ui
 
 import android.content.ActivityNotFoundException
 import android.content.Context

@@ -1,4 +1,4 @@
-package org.navgurukul.ragaclock
+package org.navgurukul.raga
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
@@ -8,12 +8,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
-import org.navgurukul.ragaclock.data.Catalog
-import org.navgurukul.ragaclock.data.CatalogRepository
-import org.navgurukul.ragaclock.data.Collection
-import org.navgurukul.ragaclock.data.Keep
-import org.navgurukul.ragaclock.data.Prefs
-import org.navgurukul.ragaclock.data.Track
+import org.navgurukul.raga.data.Catalog
+import org.navgurukul.raga.data.CatalogRepository
+import org.navgurukul.raga.data.Collection
+import org.navgurukul.raga.data.Keep
+import org.navgurukul.raga.data.Prefs
+import org.navgurukul.raga.data.Track
 
 enum class BrowseDimension { PRAHAR, RAGA, ARTIST, KABIR }
 
@@ -27,6 +27,8 @@ data class UiState(
     val saved: List<Keep> = emptyList(),
     val recent: List<Keep> = emptyList(),
     val query: String = "",
+    /** Set when playback has failed repeatedly, so the UI can say so. */
+    val playbackStuck: Boolean = false,
     /** Prahar driving the palette; -1 for Kabir, which has no hour. */
     val prahar: Int = 5,
 ) {
@@ -102,6 +104,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _state.value = _state.value.copy(
             track = track,
             prahar = paletteFor(_state.value.selected, track),
+            playbackStuck = false,
         )
         remember(track)
     }
@@ -120,6 +123,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             candidate
         }
         play(next)
+    }
+
+    /** The player gave up after repeated failures. */
+    fun onPlaybackStuck() {
+        _state.value = _state.value.copy(playbackStuck = true)
+    }
+
+    /** Something actually played, so clear any stuck state. */
+    fun onPlaybackStarted() {
+        if (_state.value.playbackStuck) {
+            _state.value = _state.value.copy(playbackStuck = false)
+        }
     }
 
     fun setQuery(q: String) {

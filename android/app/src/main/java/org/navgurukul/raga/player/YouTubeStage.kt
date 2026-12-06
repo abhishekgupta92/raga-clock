@@ -1,5 +1,6 @@
-package org.navgurukul.ragaclock.player
+package org.navgurukul.raga.player
 
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
@@ -10,6 +11,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.options.IFramePlayerOptions
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
 
 /**
@@ -37,6 +39,8 @@ fun YouTubeStage(
     modifier: Modifier = Modifier,
     onEnded: () -> Unit = {},
     onUnplayable: () -> Unit = {},
+    onPlaying: () -> Unit = {},
+    onStuck: () -> Unit = {},
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val holder = remember { PlayerHolder() }
@@ -62,6 +66,18 @@ fun YouTubeStage(
                 lifecycleOwner.lifecycle.addObserver(this)
                 enableAutomaticInitialization = false
 
+                // Do NOT set origin() here. Since 13.0.0 the library sets the
+                // origin to the app's package itself, and overriding it with a
+                // web origin makes YouTube reject every embed with error 152
+                // ("This video is unavailable") — which presents as the whole
+                // catalogue being dead. Library 12.x fails the same way
+                // regardless; 13.x is the floor for working playback.
+                val options = IFramePlayerOptions.Builder(context)
+                    .controls(1)
+                    .autoplay(1)
+                    .rel(0)
+                    .build()
+
                 initialize(object : AbstractYouTubePlayerListener() {
                     override fun onReady(youTubePlayer: YouTubePlayer) {
                         holder.player = youTubePlayer
@@ -76,6 +92,10 @@ fun YouTubeStage(
                         youTubePlayer: YouTubePlayer,
                         state: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants.PlayerState,
                     ) {
+                        if (state == com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants.PlayerState.PLAYING) {
+                            holder.consecutiveErrors = 0
+                            onPlaying()
+                        }
                         if (state == com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants.PlayerState.ENDED) {
                             onEnded()
                         }
@@ -85,11 +105,17 @@ fun YouTubeStage(
                         youTubePlayer: YouTubePlayer,
                         error: com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants.PlayerError,
                     ) {
-                        // Embedding disabled, taken down, or a bad id. The web
-                        // app quietly moves on; so do we.
-                        onUnplayable()
+                        Log.w("RagaPlayer", "onError=$error current=${holder.current}")
+                        holder.consecutiveErrors++
+                        if (holder.consecutiveErrors <= MAX_CONSECUTIVE_ERRORS) {
+                            onUnplayable()
+                        } else {
+                            // Skipping further would just spin through the whole
+                            // catalogue. Stop and let the UI say so.
+                            onStuck()
+                        }
                     }
-                })
+                }, options)
             }
         },
         update = {
@@ -102,9 +128,13 @@ fun YouTubeStage(
     )
 }
 
+private const val MAX_CONSECUTIVE_ERRORS = 4
+
 private class PlayerHolder {
     var player: YouTubePlayer? = null
     var current: String? = null
     /** A video asked for before onReady fired. */
     var pending: String? = null
+    /** Reset as soon as anything actually plays. */
+    var consecutiveErrors = 0
 }

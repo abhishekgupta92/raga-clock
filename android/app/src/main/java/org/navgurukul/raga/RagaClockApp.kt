@@ -1,4 +1,4 @@
-package org.navgurukul.ragaclock
+package org.navgurukul.raga
 
 import android.app.Application
 

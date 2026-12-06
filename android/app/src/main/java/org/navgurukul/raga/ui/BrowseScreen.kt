@@ -1,4 +1,4 @@
-package org.navgurukul.ragaclock.ui
+package org.navgurukul.raga.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -39,13 +39,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import org.navgurukul.ragaclock.BrowseDimension
-import org.navgurukul.ragaclock.MainViewModel
-import org.navgurukul.ragaclock.UiState
-import org.navgurukul.ragaclock.data.Collection
-import org.navgurukul.ragaclock.ui.theme.BorderColor
-import org.navgurukul.ragaclock.ui.theme.Panel
-import org.navgurukul.ragaclock.ui.theme.TextMuted
+import org.navgurukul.raga.BrowseDimension
+import org.navgurukul.raga.MainViewModel
+import org.navgurukul.raga.UiState
+import org.navgurukul.raga.data.Collection
+import org.navgurukul.raga.ui.theme.BorderColor
+import org.navgurukul.raga.ui.theme.Panel
+import org.navgurukul.raga.ui.theme.TextMuted
 import kotlin.math.abs
 
 @Composable

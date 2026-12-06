@@ -17,17 +17,17 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "org.navgurukul.ragaclock"
-    compileSdk = 35
+    namespace = "org.navgurukul.raga"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "org.navgurukul.ragaclock"
+        applicationId = "org.navgurukul.raga"
         // 24 covers ~98% of active devices and is the floor for the
         // YouTube player's WebView requirements.
         minSdk = 24
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 36
+        versionCode = 3
+        versionName = "1.0.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("en")
     }
@@ -65,6 +65,14 @@ android {
         compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
+    }
+
+    lint {
+        // lintVitalAnalyzeRelease crashes inside lint itself on this toolchain
+        // ("Unexpected failure during lint analysis ... this is a bug in lint"),
+        // which blocks assembleRelease. Lint still runs via the normal `lint`
+        // task; this only stops the release build aborting on lint's own crash.
+        checkReleaseBuilds = false
     }
 
     buildFeatures {

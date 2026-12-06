@@ -1,4 +1,4 @@
-package org.navgurukul.ragaclock
+package org.navgurukul.raga
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -36,14 +36,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import org.navgurukul.ragaclock.ui.BrowseScreen
-import org.navgurukul.ragaclock.ui.LibraryScreen
-import org.navgurukul.ragaclock.ui.MiniPlayer
-import org.navgurukul.ragaclock.ui.MoreScreen
-import org.navgurukul.ragaclock.ui.NowPlayingScreen
-import org.navgurukul.ragaclock.ui.theme.Bg
-import org.navgurukul.ragaclock.ui.theme.RagaClockTheme
-import org.navgurukul.ragaclock.ui.theme.glowFor
+import org.navgurukul.raga.ui.BrowseScreen
+import org.navgurukul.raga.ui.LibraryScreen
+import org.navgurukul.raga.ui.MiniPlayer
+import org.navgurukul.raga.ui.MoreScreen
+import org.navgurukul.raga.ui.NowPlayingScreen
+import org.navgurukul.raga.ui.theme.Bg
+import org.navgurukul.raga.ui.theme.RagaClockTheme
+import org.navgurukul.raga.ui.theme.glowFor
 
 private enum class Destination(val labelRes: Int) {
     PLAYING(R.string.nav_playing),

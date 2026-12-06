@@ -1,4 +1,4 @@
-package org.navgurukul.ragaclock.ui
+package org.navgurukul.raga.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -31,8 +31,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import org.navgurukul.ragaclock.ui.theme.Panel
-import org.navgurukul.ragaclock.ui.theme.TextMuted
+import org.navgurukul.raga.ui.theme.Panel
+import org.navgurukul.raga.ui.theme.TextMuted
 
 @Composable
 fun MoreScreen() {

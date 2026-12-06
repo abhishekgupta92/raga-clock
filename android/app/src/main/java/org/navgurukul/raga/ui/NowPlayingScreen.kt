@@ -1,4 +1,4 @@
-package org.navgurukul.ragaclock.ui
+package org.navgurukul.raga.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -46,13 +46,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import org.navgurukul.ragaclock.MainViewModel
-import org.navgurukul.ragaclock.UiState
-import org.navgurukul.ragaclock.data.Track
-import org.navgurukul.ragaclock.player.YouTubeStage
-import org.navgurukul.ragaclock.ui.theme.BorderColor
-import org.navgurukul.ragaclock.ui.theme.Panel
-import org.navgurukul.ragaclock.ui.theme.TextMuted
+import org.navgurukul.raga.MainViewModel
+import org.navgurukul.raga.UiState
+import org.navgurukul.raga.data.Track
+import org.navgurukul.raga.player.YouTubeStage
+import org.navgurukul.raga.ui.theme.BorderColor
+import org.navgurukul.raga.ui.theme.Panel
+import org.navgurukul.raga.ui.theme.TextMuted
 
 @Composable
 fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
@@ -82,7 +82,35 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
                 .background(Color.Black),
             onEnded = vm::shuffle,
             onUnplayable = vm::shuffle,
+            onPlaying = vm::onPlaybackStarted,
+            onStuck = vm::onPlaybackStuck,
         )
+
+        // Without this the app sits on a black rectangle looking broken, which
+        // is exactly how the skip loop presented before it was capped.
+        if (state.playbackStuck) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .background(Panel)
+                    .padding(horizontal = 20.dp, vertical = 14.dp),
+            ) {
+                Text(
+                    "Playback isn't working on this device",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Several recordings in a row failed to play, so Raga Clock stopped " +
+                        "skipping. Your connection may be blocking YouTube, or this device " +
+                        "may not support the embedded player. Tap Watch on YouTube to play " +
+                        "it there instead.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextMuted,
+                )
+            }
+        }
 
         Column(Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
             state.selected?.let { collection ->
@@ -218,7 +246,7 @@ private fun PoolList(state: UiState, onPlay: (Track) -> Unit) {
                 val playing = item.videoId == state.track?.videoId
                 // Inside a raga every title is that raga, so lead with the
                 // performer; elsewhere the piece is what distinguishes rows.
-                val leadsWithArtist = state.dimension == org.navgurukul.ragaclock.BrowseDimension.RAGA
+                val leadsWithArtist = state.dimension == org.navgurukul.raga.BrowseDimension.RAGA
                 Column(
                     Modifier
                         .fillMaxWidth()
