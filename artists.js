@@ -4,7 +4,7 @@
 // runtime by grouping data.js, so there is one database and several views.
 //
 // `img` is a freely-licensed thumbnail hosted by Wikimedia (CC BY-SA / public
-// domain), present for 70 of 111 artists. The rest have no free image on
+// domain), present for 66 of 111 artists. The rest have no free image on
 // Wikipedia and fall back to a generated initials tile — no image is bundled
 // or re-hosted here.
 //
@@ -150,7 +150,6 @@ const ARTIST_INFO = [
   {
     "key": "vilayat khan",
     "name": "Ustad Vilayat Khan",
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Vilayat_Khan.jpg/500px-Vilayat_Khan.jpg",
     "discipline": "Sitar",
     "era": "1928-2004"
   },
@@ -177,7 +176,6 @@ const ARTIST_INFO = [
   {
     "key": "nikhil banerjee",
     "name": "Pandit Nikhil Banerjee",
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Nikhil_Banerjee.jpg/500px-Nikhil_Banerjee.jpg",
     "discipline": "Sitar",
     "era": "1931-1986"
   },
@@ -191,7 +189,6 @@ const ARTIST_INFO = [
   {
     "key": "ali akbar khan",
     "name": "Ustad Ali Akbar Khan",
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Ali_Akbar.jpg/500px-Ali_Akbar.jpg",
     "discipline": "Sarod",
     "era": "1922-2009"
   },
@@ -392,7 +389,6 @@ const ARTIST_INFO = [
   {
     "key": "bismillah khan",
     "name": "Ustad Bismillah Khan",
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bismillah_Khan.jpg/500px-Bismillah_Khan.jpg",
     "discipline": "Shehnai",
     "era": "1916-2006"
   },
