@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">Raga Clock</string>
+
+    <string name="nav_playing">Playing</string>
+    <string name="nav_browse">Browse</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_more">More</string>
+
+    <string name="browse_prahar">Prahar</string>
+    <string name="browse_raga">Raga</string>
+    <string name="browse_artist">Artists</string>
+    <string name="browse_kabir">Kabir</string>
+
+    <string name="action_shuffle">Shuffle</string>
+    <string name="action_save">Save</string>
+    <string name="action_saved">Saved</string>
+    <string name="action_share">Share</string>
+    <string name="action_open_youtube">Watch on YouTube</string>
+    <string name="action_donate">Donate</string>
+
+    <string name="library_empty_title">Nothing saved yet</string>
+    <string name="library_empty_body">Tap Save on something you like and it will appear here, along with the last 30 things you played.</string>
+
+    <string name="more_about_title">Raga Clock</string>
+    <string name="more_about_body">Hindustani classical music, played by the clock. Each prahar — one of the eight three-hour segments of the day — has its own ragas, and this plays one of them for the hour you are actually in.</string>
+
+    <string name="more_source_title">Where the music comes from</string>
+    <string name="more_source_body">Every recording is streamed from YouTube in the official YouTube player. Raga Clock does not host, download, cache or modify any of it, and nothing plays in the background — leaving the app stops the music.</string>
+
+    <string name="donate_title">Support Navgurukul</string>
+    <string name="donate_body">We train young people from underserved backgrounds for careers in tech. This app is free; their education isn\'t.</string>
+
+    <string name="link_youtube_terms">YouTube Terms of Service</string>
+    <string name="link_google_privacy">Google Privacy Policy</string>
+    <string name="link_privacy">Privacy policy</string>
+    <string name="link_source">Source code</string>
+    <string name="link_navgurukul">Navgurukul</string>
+
+    <string name="search_hint">Search</string>
+    <string name="no_matches">No matches.</string>
+</resources>
