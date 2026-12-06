@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Raga Clock — the right raga for right now</title>
-  <meta name="description" content="Plays the Hindustani classical raga traditionally associated with the current time of day, on YouTube (web) or NewPipe (Android)." />
-  <meta name="theme-color" content="#ff7241" id="theme-color-meta" />
+  <meta name="description" content="Plays the Hindustani classical raga traditionally associated with the current time of day, in the official YouTube player." />
+  <meta name="theme-color" content="#0d0d10" id="theme-color-meta" />
   <link rel="canonical" href="https://abhishekgupta92.github.io/raga-clock/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Raga Clock" />
-  <meta property="og:title" content="Raga Clock — the right raga for right now" />
-  <meta property="og:description" content="The Hindustani classical raga traditionally paired with the current time of day, across 8 praharas. Plays on YouTube (web) or NewPipe (Android)." />
+  <meta property="og:title" content="Raga Clock — the right raga, for right now" />
+  <meta property="og:description" content="The Hindustani classical raga traditionally paired with the current time of day, across 8 praharas, in the official YouTube player." />
   <meta property="og:url" content="https://abhishekgupta92.github.io/raga-clock/" />
   <meta property="og:image" content="https://abhishekgupta92.github.io/raga-clock/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Raga Clock — the right raga for right now" />
+  <meta name="twitter:title" content="Raga Clock — the right raga, for right now" />
   <meta name="twitter:description" content="The Hindustani classical raga traditionally paired with the current time of day, across 8 praharas." />
   <meta name="twitter:image" content="https://abhishekgupta92.github.io/raga-clock/og-image.png" />
 
@@ -34,67 +34,183 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand" id="brand">Raga Clock</div>
-      <h1 id="page-title">The right raga, for right now</h1>
-      <p id="page-sub">Inspired by <a href="https://ragya.com" style="color:inherit">Ragya</a>'s prahar system — 8 time-of-day segments, each paired with a raga.</p>
-    </header>
+<div class="app" id="app">
 
-    <nav class="section-nav" id="section-nav" aria-label="Sections">
-      <button class="section-btn active" data-section="prahar" type="button" aria-pressed="true">Prahar</button>
-      <button class="section-btn" data-section="raga" type="button" aria-pressed="false">Raga</button>
-      <button class="section-btn" data-section="artist" type="button" aria-pressed="false">Artists</button>
-      <button class="section-btn" data-section="kabir" type="button" aria-pressed="false">Kabir</button>
-    </nav>
+  <!-- Top app bar. Its title and trailing action are contextual per screen. -->
+  <header class="topbar" id="topbar">
+    <button class="topbar-back" id="topbar-back" type="button" aria-label="Back to what's playing" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <span class="topbar-title" id="appbar-title">Raga Clock</span>
+    <a class="topbar-donate" id="appbar-donate"
+       href="https://www.navgurukul.org/donate" target="_blank" rel="noopener"
+       aria-label="Donate to Navgurukul">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 21s-6.7-4.3-9.1-8.2C1.2 10 2.3 6.3 5.6 5.3c2-.6 4 .2 5 1.8 1-1.6 3-2.4 5-1.8 3.3 1 4.4 4.7 2.7 7.5C18.7 16.7 12 21 12 21z"/>
+      </svg>
+      <span>Donate</span>
+    </a>
+  </header>
 
-    <main>
-      <div class="clock-card" aria-live="polite" aria-atomic="true">
+  <main class="screens" id="screens">
+
+    <!-- ============================ NOW PLAYING ========================= -->
+    <section class="screen screen-play current" id="screen-play" aria-label="Now playing">
+      <div class="player-stage">
+        <div class="player-shell" id="player-shell"></div>
+      </div>
+
+      <div class="now" aria-live="polite" aria-atomic="true">
+        <div class="now-context">
+          <span class="now-eyebrow" id="prahar-label">—</span>
+          <span class="now-sub" id="time-range">—</span>
+        </div>
+
+        <h1 class="now-title" id="raga-name">—</h1>
+        <p class="now-artist" id="artist">—</p>
+        <p class="now-mood" id="mood">—</p>
+
+        <!-- Classical / Filmy lives with the thing it changes. -->
         <div class="mode-toggle" id="mode-toggle" role="group" aria-label="Playback mode">
           <button class="mode-btn active" id="mode-classical" type="button" aria-pressed="true">Classical</button>
           <button class="mode-btn" id="mode-filmy" type="button" aria-pressed="false">Filmy &amp; more</button>
         </div>
-        <div class="prahar-label" id="prahar-label">—</div>
-        <div class="time-range" id="time-range">—</div>
-        <div class="raga-name" id="raga-name">—</div>
-        <div class="artist" id="artist">—</div>
-        <p class="mood" id="mood">—</p>
 
         <div class="actions" id="actions"></div>
-        <div class="player-shell" id="player-shell"></div>
-        <div class="follow-note" id="follow-note"></div>
-        <details class="pool" id="keep">
-          <summary id="keep-summary">Saved &amp; recently played</summary>
-          <ol class="pool-list" id="keep-list"></ol>
-        </details>
-        <details class="pool" id="pool">
-          <summary id="pool-summary">All recordings in this pool</summary>
-          <ol class="pool-list" id="pool-list"></ol>
-        </details>
+
+        <p class="now-note" id="follow-note"></p>
+
         <div class="clock-foot" id="clock-foot">
           <span class="live-clock" id="live-clock">--:--:--</span>
           <span class="next-prahar" id="next-prahar" aria-live="off"></span>
         </div>
+
+        <details class="sheet" id="pool">
+          <summary id="pool-summary">All recordings in this pool</summary>
+          <ol class="sheet-list" id="pool-list"></ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============================== BROWSE ============================ -->
+    <section class="screen" id="screen-browse" aria-label="Browse" hidden>
+      <!-- The four catalogue dimensions are tabs within Browse, not app-level
+           destinations: they all answer "what am I browsing by?". -->
+      <nav class="tabs" id="section-nav" aria-label="Browse by">
+        <button class="tab section-btn active" data-section="prahar" type="button" aria-pressed="true">Prahar</button>
+        <button class="tab section-btn" data-section="raga" type="button" aria-pressed="false">Raga</button>
+        <button class="tab section-btn" data-section="artist" type="button" aria-pressed="false">Artists</button>
+        <button class="tab section-btn" data-section="kabir" type="button" aria-pressed="false">Kabir</button>
+      </nav>
+
+      <div class="browse-head">
+        <h2 id="browse-title">Browse all 8 praharas</h2>
+        <input class="grid-search" id="grid-search" type="search"
+               autocomplete="off" spellcheck="false"
+               placeholder="Search" aria-label="Filter the list below" />
+      </div>
+      <p class="search-empty" id="search-empty" hidden>No matches.</p>
+      <div class="grid" id="grid" role="list"></div>
+    </section>
+
+    <!-- ============================= LIBRARY ============================ -->
+    <section class="screen" id="screen-library" aria-label="Library" hidden>
+      <div class="lib-head">
+        <h2>Your library</h2>
+        <p id="keep-summary">Nothing saved yet</p>
+      </div>
+      <ol class="sheet-list lib-list" id="keep-list"></ol>
+      <p class="lib-empty" id="lib-empty" hidden>
+        Nothing here yet. Tap <strong>Save</strong> on something you like and it will
+        appear here, along with the last 30 things you played.
+      </p>
+    </section>
+
+    <!-- ============================== MORE ============================== -->
+    <section class="screen" id="screen-more" aria-label="About" hidden>
+      <div class="more-block">
+        <h2>Raga Clock</h2>
+        <p class="more-lede" id="page-sub">
+          Hindustani classical music, played by the clock. Every prahar — each of the
+          eight three-hour segments of the day — has its own ragas, and this plays one
+          of them for the hour you are actually in.
+        </p>
       </div>
 
-      <section class="browse">
-        <div class="browse-head">
-          <h2 id="browse-title">Browse all 8 praharas</h2>
-          <input class="grid-search" id="grid-search" type="search"
-                 autocomplete="off" spellcheck="false"
-                 placeholder="Search" aria-label="Filter the list below" />
+      <a class="donate-card" href="https://www.navgurukul.org/donate" target="_blank" rel="noopener">
+        <div class="donate-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.7-4.3-9.1-8.2C1.2 10 2.3 6.3 5.6 5.3c2-.6 4 .2 5 1.8 1-1.6 3-2.4 5-1.8 3.3 1 4.4 4.7 2.7 7.5C18.7 16.7 12 21 12 21z"/></svg>
         </div>
-        <p class="search-empty" id="search-empty" hidden>No matches.</p>
-        <div class="grid" id="grid" role="list"></div>
-      </section>
-    </main>
+        <div class="donate-card-text">
+          <strong>Support Navgurukul</strong>
+          <span>We train young people from underserved backgrounds for careers in tech. This app is free; their education isn't.</span>
+        </div>
+        <svg class="donate-card-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
 
-    <footer id="footer-note">
-      Each prahar draws a random piece from its pool every time you load the page or hit Shuffle (or press the <kbd>S</kbd> key).<br />
-      On Android, tap "Open in NewPipe" (falls back to YouTube if NewPipe isn't installed) or share the pick on WhatsApp. You can also install Raga Clock to your home screen for one-tap access.<br />
-      On other devices it autoplays inline with sound — if your browser blocks unmuted autoplay on a first visit, just click anywhere on the page once.
-    </footer>
-  </div>
+      <div class="more-block">
+        <h3>Where the music comes from</h3>
+        <p>
+          Every recording is streamed from <strong>YouTube</strong> in the official
+          YouTube player. Raga Clock does not host, download, cache or modify any of
+          it, and nothing plays in the background — closing the app stops the music.
+        </p>
+      </div>
+
+      <ul class="more-links">
+        <li><a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a></li>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="https://github.com/abhishekgupta92/raga-clock" target="_blank" rel="noopener">Source code</a></li>
+        <li><a href="https://www.navgurukul.org/" target="_blank" rel="noopener">Navgurukul</a></li>
+      </ul>
+
+      <p class="more-credit" id="footer-note">
+        Concept inspired by <a href="https://ragya.com" target="_blank" rel="noopener">Ragya</a>.
+        Pools grow every week; nothing here was ever guessed.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Docked mini player: visible on every screen except Now Playing, so the
+       thing you are listening to is never more than one tap away. -->
+  <button class="mini" id="mini" type="button" hidden aria-label="Back to what's playing">
+    <span class="mini-art" id="mini-art" aria-hidden="true"></span>
+    <span class="mini-text">
+      <span class="mini-title" id="mini-title">—</span>
+      <span class="mini-artist" id="mini-artist">—</span>
+    </span>
+    <span class="mini-shuffle" id="mini-shuffle" role="button" tabindex="0" aria-label="Shuffle">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+    </span>
+  </button>
+
+  <!-- Bottom navigation: the four app-level destinations. -->
+  <nav class="bottomnav" id="bottomnav" aria-label="Main">
+    <button class="dest active" data-screen="play" type="button" aria-pressed="true">
+      <span class="dest-pill" aria-hidden="true"></span>
+      <svg class="dest-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
+      <span class="dest-label">Playing</span>
+    </button>
+    <button class="dest" data-screen="browse" type="button" aria-pressed="false">
+      <span class="dest-pill" aria-hidden="true"></span>
+      <svg class="dest-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+      <span class="dest-label">Browse</span>
+    </button>
+    <button class="dest" data-screen="library" type="button" aria-pressed="false">
+      <span class="dest-pill" aria-hidden="true"></span>
+      <svg class="dest-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.8-7 9-7 9z"/></svg>
+      <span class="dest-label">Library</span>
+    </button>
+    <button class="dest" data-screen="more" type="button" aria-pressed="false">
+      <span class="dest-pill" aria-hidden="true"></span>
+      <svg class="dest-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r="0.9" fill="currentColor" stroke="none"/></svg>
+      <span class="dest-label">More</span>
+    </button>
+  </nav>
+
+</div>
 
   <script src="data.js"></script>
   <script src="kabir.js"></script>

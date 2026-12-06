@@ -68,8 +68,8 @@
       'Every recording is a real, named performance — Kumar Gandharva\'s ' +
       'nirguni bhajans, the Malwa and Rajasthan folk lineage, and the bands ' +
       'that put Kabir on a festival stage.<br />' +
-      'On Android, tap "Open in NewPipe" (falls back to YouTube if NewPipe ' +
-      'isn\'t installed) or share the pick on WhatsApp.'
+      'Every recording plays in the official YouTube player; tap "Open in ' +
+      'YouTube" to watch it there, or share the pick on WhatsApp.'
   };
 
   // ---------------------------------------------------------------- state --
@@ -201,19 +201,13 @@
     return "https://www.youtube.com/watch?v=" + videoId;
   }
 
-  // Explicit Android intent targeting the NewPipe package. NewPipe's
-  // intent-filter (RouterActivity) requires the BROWSABLE category to match,
-  // and Chrome doesn't reliably add it on its own on every Android version —
-  // without it Android can fail to resolve the intent to NewPipe at all.
-  // If NewPipe isn't installed, the browser_fallback_url opens YouTube.
-  function newPipeIntentUrl(videoId) {
-    return (
-      "intent://www.youtube.com/watch?v=" + videoId +
-      "#Intent;scheme=https;action=android.intent.action.VIEW;" +
-      "category=android.intent.category.BROWSABLE;package=org.schabi.newpipe;" +
-      "S.browser_fallback_url=" + encodeURIComponent(youtubeWatchUrl(videoId)) + ";end"
-    );
-  }
+  // There is deliberately no NewPipe / downloader hand-off any more. The
+  // YouTube API Developer Policies (III.E.1) bar an API client from
+  // encouraging or enabling others to download or cache YouTube content, and
+  // III.I.14 bars reaching YouTube by anything other than its own APIs — so
+  // shipping that button in a Play Store build would put the listing at risk.
+  // Playback stays in the official embedded player, and the only way out is
+  // YouTube itself.
 
   // ---------------------------------------------------------------- pools --
   // Every view answers the same question: which list are we drawing from?
@@ -523,6 +517,8 @@
     if (els.footerNote) {
       els.footerNote.innerHTML = isPrahar ? FOOTER_RAGA : FOOTER_BY[section];
     }
+    const bar = document.getElementById("appbar-title");
+    if (bar) bar.textContent = isPrahar ? "Raga Clock" : L.brand;
     document.title = isPrahar
       ? "Raga Clock — the right raga for right now"
       : L.brand + " — Raga Clock";
@@ -639,14 +635,8 @@
     els.actions.innerHTML = "";
 
     if (isAndroid) {
-      const newPipeBtn = document.createElement("a");
-      newPipeBtn.className = "btn btn-primary";
-      newPipeBtn.textContent = "Open in NewPipe";
-      newPipeBtn.href = newPipeIntentUrl(pick.videoId);
-      els.actions.appendChild(newPipeBtn);
-
       const ytBtn = document.createElement("a");
-      ytBtn.className = "btn btn-secondary";
+      ytBtn.className = "btn btn-primary";
       ytBtn.textContent = "Open in YouTube";
       ytBtn.href = youtubeWatchUrl(pick.videoId);
       ytBtn.target = "_blank";
@@ -1523,11 +1513,8 @@
 
   render();
 
-  // NOTE: we deliberately do NOT auto-redirect to NewPipe on load (even in the
-  // installed app). Android only lets an app-intent launch happen from a real
-  // user gesture; a programmatic navigation on page load is blocked and falls
-  // back to the intent's browser_fallback_url — i.e. it opens YouTube in the
-  // browser instead. So NewPipe is opened only by tapping the button.
+  // NOTE: playback never leaves the embedded YouTube player on its own. The
+  // "Open in YouTube" button is the only way out, and only on a real tap.
 
   tick();
   setInterval(tick, 1000);

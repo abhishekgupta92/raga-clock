@@ -762,3 +762,206 @@ footer a {
   color: var(--accent);
   border-color: var(--accent);
 }
+
+/* ===========================================================================
+   Android shell
+   ---------------------------------------------------------------------------
+   In the Play build this page IS the app (a Trusted Web Activity), so the
+   phone layout has to behave like one: a top app bar, a thumb-reachable bottom
+   navigation bar, and content that runs under the system bars with safe-area
+   padding rather than stopping short of them.
+   On wide screens none of this applies and the original layout is kept.
+   ======================================================================== */
+
+.appbar { display: none; }
+
+.legal {
+  margin: 28px auto 0;
+  max-width: 560px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.legal-attrib { margin: 0 0 8px; }
+.legal-links { margin: 0 0 4px; }
+.legal-links a { color: var(--muted); }
+.legal-links a:hover { color: var(--text); }
+.legal-links span { margin: 0 6px; opacity: 0.5; }
+
+.nav-icon { display: none; }
+
+@media (max-width: 760px) {
+  /* Run the page under the status and navigation bars. */
+  body {
+    padding-top: calc(52px + env(safe-area-inset-top));
+    /* Bottom nav height + the gesture bar. */
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  .appbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: calc(52px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 14px 0 16px;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .appbar-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text);
+  }
+
+  /* A donate action in the app bar, which is where Android users look for a
+     persistent action. Deliberately not a dialog or an interstitial. */
+  .appbar-donate {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #1a0d06;
+    background: var(--accent);
+    transition: filter 0.15s ease;
+  }
+
+  .appbar-donate:active { filter: brightness(0.9); }
+  .appbar-donate svg { width: 15px; height: 15px; fill: currentColor; }
+
+  /* The header's long marketing copy is desktop framing; the app bar carries
+     the identity on a phone. */
+  header .brand { display: none; }
+  header h1 { font-size: 24px; line-height: 1.2; }
+  header p { font-size: 13px; }
+
+  /* ---- bottom navigation ------------------------------------------------ */
+  .section-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    gap: 0;
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    justify-content: space-around;
+    flex-wrap: nowrap;
+  }
+
+  .section-btn {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    /* Material's 48dp minimum touch target. */
+    min-height: 48px;
+    padding: 4px 2px;
+    border-radius: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .nav-icon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.18s ease;
+  }
+
+  /* Material 3 marks the active destination with a pill behind the icon
+     rather than inverting the whole button. */
+  .section-btn.active {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .section-btn.active .nav-icon {
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  .section-btn.active .nav-label { font-weight: 700; }
+
+  .section-btn::before {
+    content: "";
+    position: absolute;
+    width: 56px;
+    height: 30px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    opacity: 0;
+    transform: translateY(-9px);
+    transition: opacity 0.18s ease;
+    pointer-events: none;
+  }
+
+  .section-btn { position: relative; }
+  .section-btn.active::before { opacity: 1; }
+
+  /* ---- touch sizing ----------------------------------------------------- */
+  .btn, .btn-secondary, .btn-ghost, .btn-primary, .btn-whatsapp, .btn-install {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pool-item { padding: 12px 14px; }
+  .grid-search { min-height: 44px; }
+
+  /* Momentum scrolling inside the pool list on iOS-style webviews. */
+  .pool-list { -webkit-overflow-scrolling: touch; }
+
+  .legal { margin-top: 22px; }
+}
+
+/* Taps shouldn't leave a grey flash or select text on a phone. */
+@media (hover: none) {
+  .card, .section-btn, .mode-btn, .pool-item, .btn, .btn-secondary, .appbar-donate {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Standalone (installed) gets a touch more breathing room up top, since there
+   is no browser chrome above it. */
+@media (display-mode: standalone) {
+  header { padding-top: 6px; }
+}
