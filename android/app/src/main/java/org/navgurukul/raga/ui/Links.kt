@@ -40,6 +40,5 @@ const val URL_NAVGURUKUL = "https://www.navgurukul.org/"
 const val URL_YT_TERMS = "https://www.youtube.com/t/terms"
 const val URL_GOOGLE_PRIVACY = "https://policies.google.com/privacy"
 const val URL_PRIVACY = "https://abhishekgupta92.github.io/raga-clock/privacy.html"
-const val URL_SOURCE = "https://github.com/abhishekgupta92/raga-clock"
 
 fun youtubeWatchUrl(videoId: String) = "https://www.youtube.com/watch?v=$videoId"

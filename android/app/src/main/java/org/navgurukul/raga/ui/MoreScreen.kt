@@ -118,7 +118,6 @@ fun MoreScreen() {
         LinkRow("YouTube Terms of Service") { context.openLink(URL_YT_TERMS) }
         LinkRow("Google Privacy Policy") { context.openLink(URL_GOOGLE_PRIVACY) }
         LinkRow("Privacy policy") { context.openLink(URL_PRIVACY) }
-        LinkRow("Source code") { context.openLink(URL_SOURCE) }
         LinkRow("Navgurukul") { context.openLink(URL_NAVGURUKUL) }
 
         Spacer(Modifier.height(22.dp))
