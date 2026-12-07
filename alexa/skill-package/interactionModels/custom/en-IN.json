@@ -1,0 +1,1141 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "raga clock",
+      "modelConfiguration": {
+        "fallbackIntentSensitivity": {
+          "level": "LOW"
+        }
+      },
+      "types": [
+        {
+          "name": "RagaName",
+          "values": [
+            {
+              "name": {
+                "value": "Adana",
+                "synonyms": [
+                  "raag adana",
+                  "raga adana"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Ahir Bhairav",
+                "synonyms": [
+                  "ahir bhairao",
+                  "raag ahir bhairav",
+                  "raga ahir bhairav"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Alhaiya Bilawal",
+                "synonyms": [
+                  "alhaiya bilaval",
+                  "raag alhaiya bilawal",
+                  "raga alhaiya bilawal"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bageshri",
+                "synonyms": [
+                  "bageshree",
+                  "raag bageshri",
+                  "raga bageshri"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Basant",
+                "synonyms": [
+                  "raag basant",
+                  "raga basant"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Basant Bahar",
+                "synonyms": [
+                  "raag basant bahar",
+                  "raga basant bahar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Basanti Kedar",
+                "synonyms": [
+                  "raag basanti kedar",
+                  "raga basanti kedar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bhairav",
+                "synonyms": [
+                  "bhairao",
+                  "raag bhairav",
+                  "raga bhairav"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bhairavi",
+                "synonyms": [
+                  "bhairaoi",
+                  "bhairavee",
+                  "raag bhairavi",
+                  "raga bhairavi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bhankar",
+                "synonyms": [
+                  "raag bhankar",
+                  "raga bhankar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bhatiyar",
+                "synonyms": [
+                  "raag bhatiyar",
+                  "raga bhatiyar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bhimpalasi",
+                "synonyms": [
+                  "bhimpalasee",
+                  "bhimplasi",
+                  "raag bhimpalasi",
+                  "raga bhimpalasi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bhupali",
+                "synonyms": [
+                  "bhoop",
+                  "bhoopali",
+                  "bhupalee",
+                  "raag bhupali",
+                  "raga bhupali"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bihag",
+                "synonyms": [
+                  "raag bihag",
+                  "raga bihag"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bihagara",
+                "synonyms": [
+                  "raag bihagara",
+                  "raga bihagara"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bilaskhani Todi",
+                "synonyms": [
+                  "bilaskhani thodi",
+                  "bilaskhani todee",
+                  "raag bilaskhani todi",
+                  "raga bilaskhani todi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Bilawal",
+                "synonyms": [
+                  "bilaval",
+                  "raag bilawal",
+                  "raga bilawal"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Brindavani Sarang",
+                "synonyms": [
+                  "raag brindavani sarang",
+                  "raga brindavani sarang"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Chandrakauns",
+                "synonyms": [
+                  "chandrakouns",
+                  "raag chandrakauns",
+                  "raga chandrakauns"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Chandranandan",
+                "synonyms": [
+                  "raag chandranandan",
+                  "raga chandranandan"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Charukeshi",
+                "synonyms": [
+                  "charukeshee",
+                  "raag charukeshi",
+                  "raga charukeshi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Chhayanat",
+                "synonyms": [
+                  "chayanat",
+                  "raag chhayanat",
+                  "raga chhayanat"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Darbari Kanada",
+                "synonyms": [
+                  "darbari kanhada",
+                  "raag darbari kanada",
+                  "raga darbari kanada"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Desh",
+                "synonyms": [
+                  "des",
+                  "deshh",
+                  "raag desh",
+                  "raga desh"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Deshkar",
+                "synonyms": [
+                  "deshhkar",
+                  "deskar",
+                  "raag deshkar",
+                  "raga deshkar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Desi",
+                "synonyms": [
+                  "desee",
+                  "deshi",
+                  "raag desi",
+                  "raga desi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Devgiri Bilawal",
+                "synonyms": [
+                  "devgiri bilaval",
+                  "raag devgiri bilawal",
+                  "raga devgiri bilawal"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Dhani",
+                "synonyms": [
+                  "dhanee",
+                  "raag dhani",
+                  "raga dhani"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Durga",
+                "synonyms": [
+                  "raag durga",
+                  "raga durga"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Gaud Malhar",
+                "synonyms": [
+                  "raag gaud malhar",
+                  "raga gaud malhar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Gaud Sarang",
+                "synonyms": [
+                  "raag gaud sarang",
+                  "raga gaud sarang"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Gujari Todi",
+                "synonyms": [
+                  "gujari thodi",
+                  "gujari todee",
+                  "raag gujari todi",
+                  "raga gujari todi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Hameer",
+                "synonyms": [
+                  "raag hameer",
+                  "raga hameer"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Hansadhwani",
+                "synonyms": [
+                  "hamsadhwani",
+                  "hansadhwanee",
+                  "raag hansadhwani",
+                  "raga hansadhwani"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Jaijaiwanti",
+                "synonyms": [
+                  "jaijaivanti",
+                  "jaijaiwantee",
+                  "raag jaijaiwanti",
+                  "raga jaijaiwanti"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Jangla Bhairavi",
+                "synonyms": [
+                  "jangla bhairaoi",
+                  "jangla bhairavee",
+                  "raag jangla bhairavi",
+                  "raga jangla bhairavi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Jaunpuri",
+                "synonyms": [
+                  "jaunpuree",
+                  "raag jaunpuri",
+                  "raga jaunpuri"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Jhinjhoti",
+                "synonyms": [
+                  "jhinjhotee",
+                  "raag jhinjhoti",
+                  "raga jhinjhoti"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Jog",
+                "synonyms": [
+                  "raag jog",
+                  "raga jog"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Jogiya",
+                "synonyms": [
+                  "raag jogiya",
+                  "raga jogiya"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Jogkauns",
+                "synonyms": [
+                  "jogkouns",
+                  "raag jogkauns",
+                  "raga jogkauns"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Kafi",
+                "synonyms": [
+                  "kafee",
+                  "raag kafi",
+                  "raga kafi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Kalavati",
+                "synonyms": [
+                  "kalavatee",
+                  "raag kalavati",
+                  "raga kalavati"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Kaunsi Kanada",
+                "synonyms": [
+                  "kaunsi kanhada",
+                  "kounsi kanada",
+                  "raag kaunsi kanada",
+                  "raga kaunsi kanada"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Kedar",
+                "synonyms": [
+                  "raag kedar",
+                  "raga kedar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Khamaj",
+                "synonyms": [
+                  "raag khamaj",
+                  "raga khamaj"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Kirwani",
+                "synonyms": [
+                  "kirwanee",
+                  "raag kirwani",
+                  "raga kirwani"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Lalit",
+                "synonyms": [
+                  "raag lalit",
+                  "raga lalit"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Madhuvanti",
+                "synonyms": [
+                  "madhuvantee",
+                  "raag madhuvanti",
+                  "raga madhuvanti"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Madhyamavati",
+                "synonyms": [
+                  "madhyamavatee",
+                  "raag madhyamavati",
+                  "raga madhyamavati"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Malgunji",
+                "synonyms": [
+                  "malgunjee",
+                  "raag malgunji",
+                  "raga malgunji"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Malhar",
+                "synonyms": [
+                  "raag malhar",
+                  "raga malhar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Malkauns",
+                "synonyms": [
+                  "malkosh",
+                  "malkouns",
+                  "raag malkauns",
+                  "raga malkauns"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Maru Bihag",
+                "synonyms": [
+                  "raag maru bihag",
+                  "raga maru bihag"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Marwa",
+                "synonyms": [
+                  "marva",
+                  "raag marwa",
+                  "raga marwa"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Megh",
+                "synonyms": [
+                  "raag megh",
+                  "raga megh"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Mishra Bhairavi",
+                "synonyms": [
+                  "mishra bhairaoi",
+                  "mishra bhairavee",
+                  "raag mishra bhairavi",
+                  "raga mishra bhairavi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Mishra Gara",
+                "synonyms": [
+                  "raag mishra gara",
+                  "raga mishra gara"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Mishra Kafi",
+                "synonyms": [
+                  "mishra kafee",
+                  "raag mishra kafi",
+                  "raga mishra kafi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Mishra Kedar",
+                "synonyms": [
+                  "raag mishra kedar",
+                  "raga mishra kedar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Mishra Piloo",
+                "synonyms": [
+                  "raag mishra piloo",
+                  "raga mishra piloo"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Miyan ki Malhar",
+                "synonyms": [
+                  "raag miyan ki malhar",
+                  "raga miyan ki malhar"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Miyan ki Todi",
+                "synonyms": [
+                  "miyan ki thodi",
+                  "miyan ki todee",
+                  "raag miyan ki todi",
+                  "raga miyan ki todi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Multani",
+                "synonyms": [
+                  "multanee",
+                  "raag multani",
+                  "raga multani"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Nand",
+                "synonyms": [
+                  "raag nand",
+                  "raga nand"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Nat Bhairav",
+                "synonyms": [
+                  "nat bhairao",
+                  "raag nat bhairav",
+                  "raga nat bhairav"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Pahadi",
+                "synonyms": [
+                  "pahadee",
+                  "raag pahadi",
+                  "raga pahadi"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Patdeep",
+                "synonyms": [
+                  "raag patdeep",
+                  "raga patdeep"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Piloo",
+                "synonyms": [
+                  "pilu",
+                  "raag piloo",
+                  "raga piloo"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Puriya",
+                "synonyms": [
+                  "pooriya",
+                  "raag puriya",
+                  "raga puriya"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Puriya Dhanashri",
+                "synonyms": [
+                  "pooriya dhanashri",
+                  "puriya dhanashree",
+                  "raag puriya dhanashri",
+                  "raga puriya dhanashri"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Puriya Kalyan",
+                "synonyms": [
+                  "pooriya kalyan",
+                  "raag puriya kalyan",
+                  "raga puriya kalyan"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Rageshri",
+                "synonyms": [
+                  "raag rageshri",
+                  "raga rageshri",
+                  "rageshree"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Ramkali",
+                "synonyms": [
+                  "raag ramkali",
+                  "raga ramkali",
+                  "ramkalee"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Sampurna Malkauns",
+                "synonyms": [
+                  "raag sampurna malkauns",
+                  "raga sampurna malkauns",
+                  "sampurna malkosh",
+                  "sampurna malkouns"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Shankara",
+                "synonyms": [
+                  "raag shankara",
+                  "raga shankara"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Shri",
+                "synonyms": [
+                  "raag shri",
+                  "raga shri",
+                  "shree"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Shuddh Kalyan",
+                "synonyms": [
+                  "raag shuddh kalyan",
+                  "raga shuddh kalyan",
+                  "shuddha kalyan"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Shuddh Sarang",
+                "synonyms": [
+                  "raag shuddh sarang",
+                  "raga shuddh sarang"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Shukla Bilawal",
+                "synonyms": [
+                  "raag shukla bilawal",
+                  "raga shukla bilawal",
+                  "shukla bilaval"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Sindhi Bhairavi",
+                "synonyms": [
+                  "raag sindhi bhairavi",
+                  "raga sindhi bhairavi",
+                  "sindhi bhairaoi",
+                  "sindhi bhairavee"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Sindhura",
+                "synonyms": [
+                  "raag sindhura",
+                  "raga sindhura"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Sohni",
+                "synonyms": [
+                  "raag sohni",
+                  "raga sohni",
+                  "sohnee",
+                  "sohoni"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Sukhiya Bilawal",
+                "synonyms": [
+                  "raag sukhiya bilawal",
+                  "raga sukhiya bilawal",
+                  "sukhiya bilaval"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Tilak Kamod",
+                "synonyms": [
+                  "raag tilak kamod",
+                  "raga tilak kamod"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Todi",
+                "synonyms": [
+                  "raag todi",
+                  "raga todi",
+                  "thodi",
+                  "todee"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Vibhas",
+                "synonyms": [
+                  "raag vibhas",
+                  "raga vibhas"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Yaman",
+                "synonyms": [
+                  "eman",
+                  "raag yaman",
+                  "raga yaman"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Yaman Kalyan",
+                "synonyms": [
+                  "eman kalyan",
+                  "raag yaman kalyan",
+                  "raga yaman kalyan"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PraharName",
+          "values": [
+            {
+              "name": {
+                "value": "Early Morning",
+                "synonyms": [
+                  "brahma muhurta",
+                  "dawn",
+                  "early morning",
+                  "first light",
+                  "sunrise"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Morning",
+                "synonyms": [
+                  "mid morning",
+                  "morning"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Late Morning",
+                "synonyms": [
+                  "before noon",
+                  "forenoon",
+                  "late morning"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Afternoon",
+                "synonyms": [
+                  "afternoon",
+                  "midday",
+                  "noon"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Dusk",
+                "synonyms": [
+                  "dusk",
+                  "evening twilight",
+                  "sandhi prakash",
+                  "sunset",
+                  "twilight"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Evening",
+                "synonyms": [
+                  "early evening",
+                  "evening"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Night",
+                "synonyms": [
+                  "bedtime",
+                  "late evening",
+                  "night"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "Late Night",
+                "synonyms": [
+                  "after midnight",
+                  "late night",
+                  "midnight",
+                  "small hours"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "intents": [
+        {
+          "name": "PlayPraharIntent",
+          "slots": [
+            {
+              "name": "Prahar",
+              "type": "PraharName"
+            }
+          ],
+          "samples": [
+            "play",
+            "play a raga",
+            "play a raag",
+            "play raag",
+            "play raga",
+            "play something",
+            "play some music",
+            "play the raga for right now",
+            "play the raga for this time",
+            "play the right raga",
+            "play what suits now",
+            "play a raga for now",
+            "play the current raga",
+            "play the prahar raga",
+            "start playing",
+            "begin",
+            "what should i listen to",
+            "play music for this time of day",
+            "play a {Prahar} raga",
+            "play a raga for {Prahar}",
+            "play something for {Prahar}",
+            "play {Prahar} music",
+            "play the {Prahar} raga",
+            "{Prahar} raga"
+          ]
+        },
+        {
+          "name": "PlayRagaIntent",
+          "slots": [
+            {
+              "name": "Raga",
+              "type": "RagaName"
+            }
+          ],
+          "samples": [
+            "play {Raga}",
+            "play raga {Raga}",
+            "play raag {Raga}",
+            "play rag {Raga}",
+            "play some {Raga}",
+            "play the raga {Raga}",
+            "play me {Raga}",
+            "play me some {Raga}",
+            "put on {Raga}",
+            "put on some {Raga}",
+            "i want to hear {Raga}",
+            "i want to listen to {Raga}",
+            "let me hear {Raga}",
+            "something in {Raga}",
+            "a raga in {Raga}",
+            "raga {Raga}",
+            "raag {Raga}",
+            "{Raga}"
+          ]
+        },
+        {
+          "name": "WhatsPlayingIntent",
+          "slots": [],
+          "samples": [
+            "what is playing",
+            "what's playing",
+            "what is this",
+            "what raga is this",
+            "which raga is this",
+            "what raag is this",
+            "who is singing",
+            "who is this",
+            "what is this song",
+            "tell me about this"
+          ]
+        },
+        {
+          "name": "WhichPraharIntent",
+          "slots": [],
+          "samples": [
+            "which prahar is it",
+            "what prahar is it",
+            "what prahar is this",
+            "which prahar",
+            "what time of day is it",
+            "what should be playing now",
+            "which raga suits now",
+            "which ragas are for now"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PauseIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ResumeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NextIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PreviousIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StartOverIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.RepeatIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.LoopOnIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.LoopOffIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ShuffleOnIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ShuffleOffIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        }
+      ]
+    }
+  }
+}
