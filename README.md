@@ -252,6 +252,31 @@ only as good as its worst day:
 Note that GitHub disables scheduled workflows in a repository with no activity
 for 60 days; a single push, or one manual run, re-enables it.
 
+## Alexa skill
+
+The same idea by voice, in [`alexa/`](alexa/):
+
+```
+"Alexa, open Raga Clock"                        -> the raga for right now
+"Alexa, ask Raga Clock to play raag Bhairavi"   -> a random Bhairavi
+```
+
+It reads the *curation* from `data.js` — the ragas, and which prahar each one
+belongs to — but it cannot use the recordings. Alexa's AudioPlayer only plays a
+direct HTTPS stream, and taking audio out of YouTube to feed it would break
+YouTube's terms and fail Amazon's review. So the skill re-sources its audio
+from the Internet Archive, using only items that are public domain or under a
+Creative Commons licence, and credits the performer, the item and the licence
+on the card for every track.
+
+That makes its catalogue smaller than this one. Where a raga has no streamable
+recording, the skill says so rather than pretending not to know the raga.
+
+It runs on an Alexa-hosted Lambda with no dependencies and no database — the
+play queue is recomputed from a seed carried in the playback token — so there
+is nothing to pay for. See [`alexa/README.md`](alexa/README.md) for deploying
+and submitting it.
+
 ## Run it locally
 
 Open `index.html` directly in a browser, or serve the folder:

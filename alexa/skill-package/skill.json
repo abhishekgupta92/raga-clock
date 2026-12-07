@@ -1,0 +1,94 @@
+{
+  "manifest": {
+    "manifestVersion": "1.0",
+    "publishingInformation": {
+      "locales": {
+        "en-IN": {
+          "name": "Raga Clock",
+          "summary": "Hindustani classical music chosen by the time of day, or any raga you name.",
+          "description": "Raga Clock plays Hindustani classical music the way the tradition intends it to be heard: at the right hour.\n\nThe day is divided into eight praharas of roughly three hours, and each one carries a raga family traditionally sung at that time. Bhairav greets the sunrise. Yaman belongs to the early evening. Malkauns is for the small hours. Say \"Alexa, open Raga Clock\" and it works out which prahar you are in and plays something that belongs there, telling you which raga it is and who is performing.\n\nYou can also ask for a raga by name. \"Alexa, ask Raga Clock to play raag Bhairavi\" picks one of its recordings at random. It knows 89 ragas by name, including the spellings that vary from book to book, so Bageshri and Bageshree both land in the right place.\n\nWhile something is playing you can say next, previous, pause, resume, or ask \"what raga is this?\" to hear the raga and the performer again.\n\nEvery recording streams from the Internet Archive and is either in the public domain or released under a Creative Commons licence. The performer, the source and the licence are shown on the card for each track.\n\nRaga Clock is open source and free, with no ads and no account. It is a companion to the Raga Clock web app.",
+          "examplePhrases": [
+            "Alexa, open Raga Clock",
+            "Alexa, ask Raga Clock to play raag Bhairavi",
+            "Alexa, ask Raga Clock which prahar it is"
+          ],
+          "keywords": [
+            "raga", "raag", "hindustani", "classical", "indian classical",
+            "prahar", "sitar", "khayal", "music", "meditation", "sunrise",
+            "bhairav", "yaman", "malkauns", "bhairavi"
+          ],
+          "smallIconUri": "file://assets/icon-108.png",
+          "largeIconUri": "file://assets/icon-512.png"
+        },
+        "en-US": {
+          "name": "Raga Clock",
+          "summary": "Hindustani classical music chosen by the time of day, or any raga you name.",
+          "description": "Raga Clock plays Hindustani classical music the way the tradition intends it to be heard: at the right hour.\n\nThe day is divided into eight praharas of roughly three hours, and each one carries a raga family traditionally sung at that time. Bhairav greets the sunrise. Yaman belongs to the early evening. Malkauns is for the small hours. Say \"Alexa, open Raga Clock\" and it works out which prahar you are in and plays something that belongs there, telling you which raga it is and who is performing.\n\nYou can also ask for a raga by name. \"Alexa, ask Raga Clock to play raag Bhairavi\" picks one of its recordings at random. It knows 89 ragas by name, including the spellings that vary from book to book, so Bageshri and Bageshree both land in the right place.\n\nWhile something is playing you can say next, previous, pause, resume, or ask \"what raga is this?\" to hear the raga and the performer again.\n\nEvery recording streams from the Internet Archive and is either in the public domain or released under a Creative Commons licence. The performer, the source and the licence are shown on the card for each track.\n\nRaga Clock is open source and free, with no ads and no account. It is a companion to the Raga Clock web app.",
+          "examplePhrases": [
+            "Alexa, open Raga Clock",
+            "Alexa, ask Raga Clock to play raag Bhairavi",
+            "Alexa, ask Raga Clock which prahar it is"
+          ],
+          "keywords": [
+            "raga", "raag", "hindustani", "classical", "indian classical",
+            "prahar", "sitar", "khayal", "music", "meditation", "sunrise",
+            "bhairav", "yaman", "malkauns", "bhairavi"
+          ],
+          "smallIconUri": "file://assets/icon-108.png",
+          "largeIconUri": "file://assets/icon-512.png"
+        },
+        "en-GB": {
+          "name": "Raga Clock",
+          "summary": "Hindustani classical music chosen by the time of day, or any raga you name.",
+          "description": "Raga Clock plays Hindustani classical music the way the tradition intends it to be heard: at the right hour.\n\nThe day is divided into eight praharas of roughly three hours, and each one carries a raga family traditionally sung at that time. Bhairav greets the sunrise. Yaman belongs to the early evening. Malkauns is for the small hours. Say \"Alexa, open Raga Clock\" and it works out which prahar you are in and plays something that belongs there, telling you which raga it is and who is performing.\n\nYou can also ask for a raga by name. \"Alexa, ask Raga Clock to play raag Bhairavi\" picks one of its recordings at random. It knows 89 ragas by name, including the spellings that vary from book to book, so Bageshri and Bageshree both land in the right place.\n\nWhile something is playing you can say next, previous, pause, resume, or ask \"what raga is this?\" to hear the raga and the performer again.\n\nEvery recording streams from the Internet Archive and is either in the public domain or released under a Creative Commons licence. The performer, the source and the licence are shown on the card for each track.\n\nRaga Clock is open source and free, with no ads and no account. It is a companion to the Raga Clock web app.",
+          "examplePhrases": [
+            "Alexa, open Raga Clock",
+            "Alexa, ask Raga Clock to play raag Bhairavi",
+            "Alexa, ask Raga Clock which prahar it is"
+          ],
+          "keywords": [
+            "raga", "raag", "hindustani", "classical", "indian classical",
+            "prahar", "sitar", "khayal", "music", "meditation", "sunrise",
+            "bhairav", "yaman", "malkauns", "bhairavi"
+          ],
+          "smallIconUri": "file://assets/icon-108.png",
+          "largeIconUri": "file://assets/icon-512.png"
+        }
+      },
+      "isAvailableWorldwide": true,
+      "testingInstructions": "No account linking and no permissions are needed.\n\n1. \"Alexa, open Raga Clock\" - starts playing the raga for the current prahar (the skill reads the device timezone and falls back to IST). It will say the time window, the prahar name, the raga and the performer.\n2. \"Alexa, ask Raga Clock to play raag Bhairavi\" - plays a recording of raga Bhairavi.\n3. While audio is playing: \"Alexa, next\", \"Alexa, pause\", \"Alexa, resume\", \"Alexa, ask Raga Clock what raga is this\".\n\nAll audio streams over HTTPS from the Internet Archive (archive.org). Every track in the catalogue is either public domain or under a Creative Commons licence; the performer, source item and licence are printed on the companion card for each track, which is how attribution is given. No copyrighted commercial recordings are streamed.",
+      "category": "MUSIC_AND_AUDIO",
+      "distributionCountries": []
+    },
+    "apis": {
+      "custom": {
+        "interfaces": [
+          {
+            "type": "AUDIO_PLAYER"
+          },
+          {
+            "type": "CAN_FULFILL_INTENT_REQUEST"
+          }
+        ]
+      }
+    },
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "usesPersonalInfo": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "containsAds": false,
+      "locales": {
+        "en-IN": {
+          "privacyPolicyUrl": "https://abhishekgupta92.github.io/raga-clock/privacy.html"
+        },
+        "en-US": {
+          "privacyPolicyUrl": "https://abhishekgupta92.github.io/raga-clock/privacy.html"
+        },
+        "en-GB": {
+          "privacyPolicyUrl": "https://abhishekgupta92.github.io/raga-clock/privacy.html"
+        }
+      }
+    }
+  }
+}

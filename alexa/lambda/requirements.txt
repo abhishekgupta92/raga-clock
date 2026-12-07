@@ -1,0 +1,10 @@
+# Intentionally empty.
+#
+# The skill handles the Alexa JSON contract directly and uses nothing outside
+# the Python standard library -- no ask-sdk-core, no boto3. That is what lets
+# the whole thing be one file you can paste into the Alexa developer console,
+# with no packaging step and nothing to keep up to date.
+#
+# If you ever add a dependency here, check first whether the standard library
+# already covers it: the lack of one is a feature of this skill, not an
+# oversight.

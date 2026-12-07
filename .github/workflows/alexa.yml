@@ -1,0 +1,161 @@
+name: Alexa skill
+
+# Two jobs with different rhythms. The tests are cheap and run on every change
+# that touches the skill; the stream check talks to archive.org, so it runs
+# weekly like the YouTube link audit does.
+on:
+  push:
+    paths:
+      - "alexa/**"
+      - "data.js"
+      - "catalog.js"
+      - ".github/workflows/alexa.yml"
+  pull_request:
+    paths:
+      - "alexa/**"
+      - "data.js"
+      - "catalog.js"
+  schedule:
+    # Mondays, 06:45 UTC — half an hour after the YouTube audit, so the two
+    # aren't competing for the same queue slot.
+    - cron: "45 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: alexa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Skill logic
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # The skill has no dependencies on purpose — if this ever needs a pip
+      # install, something has drifted from the design.
+      - name: Run the tests
+        run: python3 alexa/tests/test_skill.py
+
+      # The interaction model and the catalogue are generated from data.js.
+      # If regenerating the model changes it, someone edited the generated file
+      # by hand, or changed data.js without rebuilding.
+      - name: Check the interaction model is in sync with data.js
+        run: |
+          set -euo pipefail
+          python3 alexa/tools/build_model.py
+          if ! git diff --quiet -- alexa/skill-package/interactionModels; then
+            echo "::error::The interaction model is out of date. Run: python3 alexa/tools/build_model.py"
+            git diff --stat -- alexa/skill-package/interactionModels
+            exit 1
+          fi
+          echo "interaction model matches data.js"
+
+  streams:
+    name: Streams still play
+    # Only on the schedule or when asked: it makes a request per track.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # 0 clean / 1 dead found / 2 refused because it looks throttled. Only the
+      # middle one is worth filing an issue over.
+      - name: Check every stream
+        id: audit
+        run: |
+          set -o pipefail
+          python3 alexa/tools/audit_streams.py --json 2>&1 | tee alexa-audit-output.txt
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 2 ]; then
+            echo "::warning::Stream audit refused to trust its own results (looks throttled)."
+          fi
+          exit 0
+
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: alexa-audit-report
+          path: |
+            alexa-audit-report.json
+            alexa-audit-output.txt
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Build the issue body
+        if: steps.audit.outputs.code == '1'
+        run: |
+          python3 - <<'PY'
+          import json
+          r = json.load(open("alexa-audit-report.json"))
+          dead = r["dead"]
+          lines = [
+            "`audit_streams.py` found %d stream(s) in the Alexa catalogue that no "
+            "longer play, out of %d checked." % (len(dead), r["checked"]),
+            "",
+            "Rebuild the catalogue to replace them:",
+            "",
+            "```bash",
+            "python3 alexa/tools/build_catalog.py",
+            "```",
+            "",
+            "Then re-paste `alexa/lambda/catalog.json` into the skill's Code tab.",
+            "",
+            "| Raga | Track | Why | Source |",
+            "|---|---|---|---|",
+          ]
+          for d in sorted(dead, key=lambda x: x["raga"]):
+            lines.append("| %s | %s | %s | [item](%s) |" % (
+              d["raga"], d["title"].replace("|", "\\|")[:70], d["reason"], d["source"]))
+          lines += ["", "_Generated %s._" % r["generated"]]
+          open("alexa-issue-body.md", "w").write("\n".join(lines))
+          PY
+
+      - name: File or refresh the issue
+        if: steps.audit.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "Alexa catalogue: dead streams"
+        run: |
+          set -euo pipefail
+          existing=$(gh issue list --state open --search "$TITLE in:title" \
+                      --json number,title \
+                      --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --body-file alexa-issue-body.md
+            echo "refreshed issue #$existing"
+          else
+            gh issue create --title "$TITLE" --body-file alexa-issue-body.md
+          fi
+
+      - name: Close the issue when every stream plays
+        if: steps.audit.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: "Alexa catalogue: dead streams"
+        run: |
+          set -euo pipefail
+          existing=$(gh issue list --state open --search "$TITLE in:title" \
+                      --json number,title \
+                      --jq "map(select(.title == \"$TITLE\")) | .[0].number // empty")
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" \
+              --comment "Every stream in the catalogue plays again. Closing."
+            echo "closed issue #$existing"
+          fi
