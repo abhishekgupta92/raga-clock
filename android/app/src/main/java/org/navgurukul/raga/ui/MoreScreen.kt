@@ -115,6 +115,7 @@ fun MoreScreen() {
         Spacer(Modifier.height(20.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outline)
 
+        LinkRow("Share Raga Clock") { context.shareApp() }
         LinkRow("YouTube Terms of Service") { context.openLink(URL_YT_TERMS) }
         LinkRow("Google Privacy Policy") { context.openLink(URL_GOOGLE_PRIVACY) }
         LinkRow("Privacy policy") { context.openLink(URL_PRIVACY) }

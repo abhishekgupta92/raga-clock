@@ -1,7 +1,9 @@
 # Play Store listing — Raga Clock
 
-Draft copy and the answers to every Play Console form, ready to paste.
-Nothing here is submitted until someone with the account reviews it.
+Copy written to be pasted straight into the Play Console, and the answers to
+every form. Written for discovery as well as for reading: the title, short
+description and the opening lines of the full description are the three things
+Play indexes most heavily, so the words people actually search for are in them.
 
 ---
 
@@ -9,46 +11,66 @@ Nothing here is submitted until someone with the account reviews it.
 
 | Field | Value |
 |---|---|
-| App name | `Raga Clock` |
-| Package | `org.navgurukul.ragaclock` |
+| App name | `Raga Clock: Indian Classical` |
+| Package | `org.navgurukul.raga` |
 | Default language | English (India) — `en-IN` |
 | App or game | App |
 | Free or paid | Free |
 | Category | Music & Audio |
 | Tags | Music, Indian classical, Meditation |
-| Contact email | *(a navgurukul.org address — not a personal one)* |
 | Website | https://abhishekgupta92.github.io/raga-clock/ |
 | Privacy policy | https://abhishekgupta92.github.io/raga-clock/privacy.html |
 
-> **Move the website and privacy policy to navgurukul.org before publishing.**
-> Publishing under Navgurukul's name while the policy sits on a personal GitHub
-> Pages account is the kind of mismatch a reviewer notices, and it makes the
-> policy harder to keep current if the author moves on.
+### On the app name
+
+`Raga Clock` alone is 10 of the 30 characters Play allows, and the title is the
+single most heavily weighted field in Play search. Nobody searches "raga clock"
+— they have never heard of it. They search *indian classical music*. Spending
+the spare 18 characters on the phrase people actually type is the difference
+between being findable and not.
+
+`Raga Clock: Indian Classical` is 28 characters.
 
 ---
 
 ## Short description (80 characters max)
 
 ```
-The Hindustani classical raga for the hour you're actually in.
+Indian classical music by the hour — the right Hindustani raga for right now.
 ```
-*(62 characters)*
+*(77 characters)*
+
+Carries **Indian classical music**, **Hindustani** and **raga** while still
+reading like a sentence. This string is indexed and is also the one line shown
+under the icon in search results, so it has to sell and rank at the same time.
 
 ---
 
 ## Full description (4000 characters max)
 
-```
-Hindustani classical music has always been tied to the clock. A raga belongs to
-a prahar — one of the eight three-hour segments of the day — and Bhairav at
-dawn is not interchangeable with Malkauns after midnight.
+The first three lines are what shows before "read more" — they hook and carry
+the keywords. The rest reads as prose rather than a keyword list, which is both
+better writing and what Play's spam rules require.
 
-Raga Clock simply plays the right one for the hour you are in.
+```
+Raga Clock plays Indian classical music chosen by the clock. Hindustani raga
+has always been tied to the hour of the day, and this app simply plays the
+right one for the hour you are in.
 
 Open it at six in the morning and you get Bhairav, Ahir Bhairav, Ramkali. Open
 it at two in the morning and you get Malkauns, Darbari Kanada, Bageshri. The
 colours of the app shift with the hour too — peach and indigo at dawn, burnt
 orange at dusk, a crescent on near-black after midnight.
+
+No sign-in, no accounts, no tracking. Free, and always will be.
+
+THE PRAHAR SYSTEM
+
+Hindustani classical music divides the day into eight prahars of three hours
+each, and a raga belongs to its prahar. Bhairav at dawn is not interchangeable
+with Malkauns after midnight — the same notes land differently at the wrong
+hour, which is why the tradition is so particular about it. Raga Clock is built
+on that idea and nothing else.
 
 FOUR WAYS IN
 
@@ -57,32 +79,57 @@ FOUR WAYS IN
 • Library — what you saved, and the last 30 things you played
 • More — about the project, and a way to support Navgurukul
 
-WHAT IS IN IT
+OVER 600 VERIFIED RECORDINGS
 
-Over 600 verified recordings: Kishori Amonkar, Bhimsen Joshi, Rajan & Sajan
-Mishra, Kumar Gandharva, Ashwini Bhide-Deshpande, Rashid Khan, Hariprasad
-Chaurasia, Vilayat Khan and many more, across 89 ragas.
+Khayal, dhrupad, thumri, instrumental and film music across 89 ragas, every
+link checked: Bhimsen Joshi, Kishori Amonkar, Rajan & Sajan Mishra, Kumar
+Gandharva, Ashwini Bhide-Deshpande, Rashid Khan, Hariprasad Chaurasia on
+bansuri, Vilayat Khan and Nikhil Banerjee on sitar, Ali Akbar Khan on sarod,
+Bismillah Khan on shehnai, Zakir Hussain on tabla, and many more.
 
-A separate Kabir section gathers the poet's verse across five registers —
-Kumar Gandharva's nirguni bhajans, the Malwa and Rajasthan folk lineage, the
-bands that put Kabir on a festival stage, the Sufi reading, and the popular
-devotional recordings.
+Browse by artist and every tile carries a photograph. Browse by raga and you
+get Yaman, Bhairavi, Todi, Darbari, Malkauns, Marwa, Puriya Dhanashree, Des,
+Bageshri, Kedar, Bhimpalasi and the rest of the standard repertoire, each with
+the hour it belongs to.
 
-Every raga tile is its own small painting, drawn by the app rather than
-downloaded: the palette comes from the raga's hour and the composition from its
-character, so Malkauns is a heavy monolith on near-black and Marwa is a stark
-vertical over an empty plain.
+KABIR
+
+A separate section gathers the poet Kabir across five registers — Kumar
+Gandharva's nirguni bhajans, the Malwa and Rajasthan folk lineage, the bands
+that put Kabir on a festival stage, the Sufi reading, and the popular
+devotional recordings. Nirgun bhajan, kabir bhajan, Kabir ke dohe, sung by
+people who have spent their lives on it.
+
+MUSIC FOR THE HOUR YOU ARE IN
+
+Morning ragas to wake up to. Afternoon ragas to work through. Evening ragas at
+the end of a day. Late-night ragas that were written for exactly that. People
+use it for riyaz, for study and focus, for meditation and yoga, for winding
+down, and for learning which raga is which — but mostly for the simple pleasure
+of not having to choose.
+
+EVERY RAGA TILE IS A PAINTING
+
+The artwork is drawn by the app rather than downloaded: the palette comes from
+the raga's hour and the composition from its character, so Malkauns is a heavy
+monolith on near-black and Marwa a stark vertical over an empty plain. No two
+installs render them quite the same way.
 
 HOW IT PLAYS
 
 Everything streams from YouTube in the official YouTube player. Raga Clock does
 not host, download or modify any recording, and nothing plays in the background
-— leaving the app stops the music.
+— leaving the app stops the music. An internet connection is required.
 
-NO ACCOUNTS, NO ADS, NO TRACKING
+NO ACCOUNTS, NO TRACKING
 
 There is no sign-in and no analytics. What you save stays on your device and is
-never sent anywhere.
+never sent anywhere. The app asks for internet access and nothing else — no
+location, no contacts, no storage.
+
+Raga Clock sells no advertising and earns nothing from you. YouTube may show
+its own ad before a recording, exactly as it would on YouTube itself; that is
+Google's, not ours, and we cannot switch it off.
 
 ABOUT NAVGURUKUL
 
@@ -91,34 +138,60 @@ careers in technology. This app is free and always will be. If it is useful to
 you, there is a donate link inside.
 ```
 
+*(~2,900 characters — comfortably inside the 4,000 limit.)*
+
+### Keywords this covers, in natural prose
+
+indian classical music · hindustani · hindustani classical · raga · ragas ·
+prahar · khayal · dhrupad · thumri · bhajan · nirgun bhajan · kabir · kabir ke
+dohe · sitar · sarod · bansuri · shehnai · tabla · morning raga · night raga ·
+meditation · yoga · focus · riyaz · plus 25-odd raga names and 12 artist names,
+each of which is its own long-tail search.
+
 ---
 
-## Graphics needed
+## Release notes
+
+For **1.0.4** (production launch):
+
+```
+<en-IN>
+First public release.
+
+Over 600 verified Hindustani classical recordings, arranged by the prahar they
+belong to, so the app always opens on a raga that suits the hour. Browse by
+prahar, raga or artist, or explore the Kabir collection. Save what you like.
+
+No sign-in, no ads, no tracking.
+</en-IN>
+```
+
+---
+
+## Graphics
 
 | Asset | Spec | Status |
 |---|---|---|
-| App icon | 512×512 PNG, 32-bit | `icon-512.png` in the repo root can be reused |
-| Feature graphic | 1024×500 PNG/JPG, no alpha | **Not made yet** |
-| Phone screenshots | 2–8, min 320px, 16:9 or 9:16 | **Not made yet — capture from a device/emulator once the app runs** |
-| Tablet screenshots | optional | — |
+| App icon | 512×512 PNG, no alpha | ✅ `icon-512.png` (repo root) |
+| Feature graphic | 1024×500 PNG, no alpha | ✅ `android/store/feature-graphic.png` |
+| Phone screenshots | 2–8, 1080×2340 | ✅ `android/store/screenshots/` |
 
-Good screenshots to take: the Playing screen mid-raga, the Browse → Raga grid
-(the generated artwork is the app's most distinctive thing), Browse → Artists,
-and the Library.
+Screenshots are captured from the `ragaclock_test` emulator at 1080×2340 and
+show, in order: the Playing screen mid-raga, the raga grid with its generated
+artwork, the artist grid with photographs, the prahar grid, and the Kabir
+section. The raga grid is the app's most distinctive screen and is placed
+second, where it is still visible without scrolling the listing.
 
 ---
 
 ## Data safety form
 
-These answers describe what the app actually does. They were written against
-the source, not guessed.
+Written against the source, not guessed.
 
-**Does your app collect or share any of the required user data types?**
-→ **No**
+**Does your app collect or share any of the required user data types?** → **No**
 
-The app has no sign-in, no analytics SDK, no advertising SDK and no crash
-reporter. Saved items and recently-played live in DataStore on the device and
-are never transmitted.
+No sign-in, no analytics SDK, no advertising SDK, no crash reporter. Saved items
+and recently-played live in DataStore on the device and are never transmitted.
 
 **Is all of the user data collected by your app encrypted in transit?**
 → Not applicable — no data is collected.
@@ -127,10 +200,9 @@ are never transmitted.
 → Not applicable — nothing is stored off-device. Clearing app data or
 uninstalling removes everything.
 
-> Declare separately, in the listing text, that the embedded YouTube player
-> handles its own data under Google's privacy policy. The Data safety form
-> covers data *your app* collects; YouTube's own collection through the embed
-> is Google's, and the app's privacy policy says so plainly.
+> The embedded YouTube player and the Wikimedia image requests handle their own
+> data under Google's and Wikimedia's policies. The Data safety form covers data
+> *this app* collects; the privacy policy describes both third parties plainly.
 
 ---
 
@@ -150,30 +222,29 @@ uninstalling removes everything.
 
 ## Target audience and content
 
-- **Target age groups:** 18 and over (classical music recordings, not a
-  children's app)
+- **Target age groups:** 18 and over
 - **Appeals to children?** No
-- **Ads?** No ads in the app. The embedded YouTube player may show YouTube's
-  own ads; this is worth stating honestly rather than claiming an ad-free
-  experience the app does not control.
+- **Ads?** No ads in the app. The embedded YouTube player may show YouTube's own
+  ads; worth stating honestly rather than claiming an ad-free experience the app
+  does not control.
 
 ---
 
-## Government apps / financial features
+## App access
 
-Not applicable: not a government app, no financial features, no loans, no
-crypto.
+No part of the app is behind a login. All functionality is available without
+credentials.
 
 ---
 
-## Before the first upload — account-level blocker
+## Account-level blocker: trader status
 
-The Navgurukul console shows a banner:
+The console shows, on every page:
 
 > **Declare your trader status by February, 2027 — Action required.**
 > Only the account owner can declare the trader status.
 
 This applies to the whole developer account, not just this app, and Google's
 notice says undeclared accounts have their profile and apps removed from Google
-Play globally. **It needs the account owner**, so it cannot be done from here
-and should be dealt with regardless of whether this app ships.
+Play globally. **It needs the account owner** and should be dealt with
+regardless of whether this app ships.

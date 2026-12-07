@@ -20,14 +20,34 @@ fun Context.openLink(url: String) {
     }
 }
 
+/**
+ * One line of context so a shared recording also explains where it came from.
+ * Someone receiving a bare YouTube link has no idea what Raga Clock is, and the
+ * recording is the thing most likely to be passed on.
+ */
+private const val PITCH =
+    "Raga Clock plays the Hindustani classical raga that belongs to the hour " +
+        "you're in. Free, no ads:"
+
 /** Hands the pick to the system share sheet. */
 fun Context.shareTrack(title: String, credit: String, videoId: String) {
     val text = buildString {
         append("Right now on Raga Clock: ")
         append(title)
         if (credit.isNotBlank()) append(" — ").append(credit)
-        append("\nhttps://www.youtube.com/watch?v=").append(videoId)
+        append('\n').append(youtubeWatchUrl(videoId))
+        append("\n\n").append(PITCH)
+        append('\n').append(URL_PLAY_STORE)
     }
+    share(text)
+}
+
+/** Shares the app itself. */
+fun Context.shareApp() {
+    share("$PITCH\n$URL_PLAY_STORE")
+}
+
+private fun Context.share(text: String) {
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, text)
@@ -40,5 +60,6 @@ const val URL_NAVGURUKUL = "https://www.navgurukul.org/"
 const val URL_YT_TERMS = "https://www.youtube.com/t/terms"
 const val URL_GOOGLE_PRIVACY = "https://policies.google.com/privacy"
 const val URL_PRIVACY = "https://abhishekgupta92.github.io/raga-clock/privacy.html"
+const val URL_PLAY_STORE = "https://play.google.com/store/apps/details?id=org.navgurukul.raga"
 
 fun youtubeWatchUrl(videoId: String) = "https://www.youtube.com/watch?v=$videoId"
