@@ -163,17 +163,62 @@ business days.
 
 ### Alternative: the ASK CLI
 
-If you'd rather not click, `skill-package/` is laid out the way `ask deploy`
-expects:
+If you'd rather not click. Note that **`ask deploy` does not work for an
+Alexa-hosted skill** — Amazon's own words are that it "has no effect" for
+them. A hosted skill is deployed by pushing to the git remote the CLI clones
+for you, which trips up anyone expecting `deploy` to mean deploy.
 
 ```bash
 npm install -g ask-cli
-ask configure
-ask deploy
 ```
 
-Same result. The console route is described first because it needs nothing
-installed.
+```bash
+ask configure
+```
+
+`ask configure` opens a browser so you can sign in to your Amazon developer
+account. Then create the skill — this is interactive, and the two prompts that
+matter are the language and the hosting:
+
+```bash
+ask new
+```
+
+Choose **Custom** for the model, **Python** for the language, and
+**Alexa-hosted skills** for the hosting. That creates the skill in your account
+and clones it to a new folder. Copy this repo's files over the generated ones:
+
+```bash
+cp -R alexa/skill-package/. <new-folder>/skill-package/ && cp alexa/lambda/lambda_function.py alexa/lambda/catalog.json <new-folder>/lambda/
+```
+
+Then deploy by pushing. One push sends the code, the interaction model and the
+manifest together:
+
+```bash
+cd <new-folder> && git add -A && git commit -m "Raga Clock" && git push origin master
+```
+
+`master` is the development endpoint — live on your own Echo, enough for
+personal use. Promoting to live is a second push:
+
+```bash
+git checkout prod && git merge master && git push
+```
+
+To submit for certification without the console:
+
+```bash
+ask smapi submit-skill-for-certification --skill-id <skill-id>
+```
+
+To pull an existing hosted skill down to another machine later:
+
+```bash
+ask init --hosted-skill-id <skill-id>
+```
+
+The console route is described first because it needs nothing installed.
 
 ---
 
