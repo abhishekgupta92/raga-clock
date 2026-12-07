@@ -1,10 +1,7 @@
-# Intentionally empty.
-#
-# The skill handles the Alexa JSON contract directly and uses nothing outside
-# the Python standard library -- no ask-sdk-core, no boto3. That is what lets
-# the whole thing be one file you can paste into the Alexa developer console,
-# with no packaging step and nothing to keep up to date.
-#
-# If you ever add a dependency here, check first whether the standard library
-# already covers it: the lack of one is a feature of this skill, not an
-# oversight.
+# The skill itself imports nothing outside the Python standard library -- see
+# lambda_function.py. These two are the Alexa-hosted Python template's own
+# dependencies, kept because the hosted build pipeline expects to install
+# something here; a requirements file with no packages in it fails the build.
+# Nothing in this skill imports either of them.
+boto3==1.28.78
+ask-sdk-core==1.19.0

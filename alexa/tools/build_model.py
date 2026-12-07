@@ -231,6 +231,11 @@ def model(prahars, aliases, locale):
                         "slots": [],
                         "samples": [
                             "which prahar is it",
+                            # The "ask Raga Clock ..." form inverts the verb,
+                            # and the skill's own example phrase uses it, which
+                            # certification checks against these samples.
+                            "which prahar it is",
+                            "what prahar it is",
                             "what prahar is it",
                             "what prahar is this",
                             "which prahar",

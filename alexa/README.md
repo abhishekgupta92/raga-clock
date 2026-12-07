@@ -66,9 +66,12 @@ recording. `test_shared_recordings_are_only_a_last_resort` enforces that.
 No AWS account, no credit card, no database and no server. Two design choices
 keep it that way, and both are worth preserving if you change the code:
 
-- **No dependencies.** Not the ASK SDK, not boto3. An Alexa request is JSON in
-  and JSON out, so `lambda_function.py` handles it directly. The whole skill is
-  one file you can paste into the developer console.
+- **No dependencies in the skill itself.** Not the ASK SDK, not boto3. An Alexa
+  request is JSON in and JSON out, so `lambda_function.py` handles it directly,
+  and the whole skill is one file you can paste into the developer console.
+  `requirements.txt` still lists the template's two packages, which nothing
+  imports: the Alexa-hosted build pipeline fails outright on a requirements
+  file with no packages in it, which cost one failed deployment to discover.
 - **No storage.** There is no DynamoDB table. Everything needed to resume, skip
   and shuffle is packed into the AudioPlayer token (`v1|key|seed|position`),
   which Alexa hands back on every request along with the playback offset. The

@@ -13,12 +13,24 @@
             "Alexa, ask Raga Clock which prahar it is"
           ],
           "keywords": [
-            "raga", "raag", "hindustani", "classical", "indian classical",
-            "prahar", "sitar", "khayal", "music", "meditation", "sunrise",
-            "bhairav", "yaman", "malkauns", "bhairavi"
+            "raga",
+            "raag",
+            "hindustani",
+            "classical",
+            "indian classical",
+            "prahar",
+            "sitar",
+            "khayal",
+            "music",
+            "meditation",
+            "sunrise",
+            "bhairav",
+            "yaman",
+            "malkauns",
+            "bhairavi"
           ],
-          "smallIconUri": "file://assets/icon-108.png",
-          "largeIconUri": "file://assets/icon-512.png"
+          "smallIconUri": "https://abhishekgupta92.github.io/raga-clock/alexa/skill-package/assets/icon-108.png",
+          "largeIconUri": "https://abhishekgupta92.github.io/raga-clock/alexa/skill-package/assets/icon-512.png"
         },
         "en-US": {
           "name": "Raga Clock",
@@ -30,12 +42,24 @@
             "Alexa, ask Raga Clock which prahar it is"
           ],
           "keywords": [
-            "raga", "raag", "hindustani", "classical", "indian classical",
-            "prahar", "sitar", "khayal", "music", "meditation", "sunrise",
-            "bhairav", "yaman", "malkauns", "bhairavi"
+            "raga",
+            "raag",
+            "hindustani",
+            "classical",
+            "indian classical",
+            "prahar",
+            "sitar",
+            "khayal",
+            "music",
+            "meditation",
+            "sunrise",
+            "bhairav",
+            "yaman",
+            "malkauns",
+            "bhairavi"
           ],
-          "smallIconUri": "file://assets/icon-108.png",
-          "largeIconUri": "file://assets/icon-512.png"
+          "smallIconUri": "https://abhishekgupta92.github.io/raga-clock/alexa/skill-package/assets/icon-108.png",
+          "largeIconUri": "https://abhishekgupta92.github.io/raga-clock/alexa/skill-package/assets/icon-512.png"
         },
         "en-GB": {
           "name": "Raga Clock",
@@ -47,17 +71,29 @@
             "Alexa, ask Raga Clock which prahar it is"
           ],
           "keywords": [
-            "raga", "raag", "hindustani", "classical", "indian classical",
-            "prahar", "sitar", "khayal", "music", "meditation", "sunrise",
-            "bhairav", "yaman", "malkauns", "bhairavi"
+            "raga",
+            "raag",
+            "hindustani",
+            "classical",
+            "indian classical",
+            "prahar",
+            "sitar",
+            "khayal",
+            "music",
+            "meditation",
+            "sunrise",
+            "bhairav",
+            "yaman",
+            "malkauns",
+            "bhairavi"
           ],
-          "smallIconUri": "file://assets/icon-108.png",
-          "largeIconUri": "file://assets/icon-512.png"
+          "smallIconUri": "https://abhishekgupta92.github.io/raga-clock/alexa/skill-package/assets/icon-108.png",
+          "largeIconUri": "https://abhishekgupta92.github.io/raga-clock/alexa/skill-package/assets/icon-512.png"
         }
       },
       "isAvailableWorldwide": true,
       "testingInstructions": "No account linking and no permissions are needed.\n\n1. \"Alexa, open Raga Clock\" - starts playing the raga for the current prahar (the skill reads the device timezone and falls back to IST). It will say the time window, the prahar name, the raga and the performer.\n2. \"Alexa, ask Raga Clock to play raag Bhairavi\" - plays a recording of raga Bhairavi.\n3. While audio is playing: \"Alexa, next\", \"Alexa, pause\", \"Alexa, resume\", \"Alexa, ask Raga Clock what raga is this\".\n\nAll audio streams over HTTPS from the Internet Archive (archive.org). Every track in the catalogue is either public domain or under a Creative Commons licence; the performer, source item and licence are printed on the companion card for each track, which is how attribution is given. No copyrighted commercial recordings are streamed.",
-      "category": "MUSIC_AND_AUDIO",
+      "category": "STREAMING_SERVICE",
       "distributionCountries": []
     },
     "apis": {
@@ -69,7 +105,27 @@
           {
             "type": "CAN_FULFILL_INTENT_REQUEST"
           }
-        ]
+        ],
+        "endpoint": {
+          "uri": "arn:aws:lambda:us-east-1:730335369658:function:e8d62762-a354-4782-a62c-5283b8b07f43:Release_0"
+        },
+        "regions": {
+          "EU": {
+            "endpoint": {
+              "uri": "arn:aws:lambda:eu-west-1:730335369658:function:e8d62762-a354-4782-a62c-5283b8b07f43:Release_0"
+            }
+          },
+          "NA": {
+            "endpoint": {
+              "uri": "arn:aws:lambda:us-east-1:730335369658:function:e8d62762-a354-4782-a62c-5283b8b07f43:Release_0"
+            }
+          },
+          "FE": {
+            "endpoint": {
+              "uri": "arn:aws:lambda:us-west-2:730335369658:function:e8d62762-a354-4782-a62c-5283b8b07f43:Release_0"
+            }
+          }
+        }
       }
     },
     "privacyAndCompliance": {

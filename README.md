@@ -272,10 +272,11 @@ on the card for every track.
 That makes its catalogue smaller than this one. Where a raga has no streamable
 recording, the skill says so rather than pretending not to know the raga.
 
-It runs on an Alexa-hosted Lambda with no dependencies and no database — the
-play queue is recomputed from a seed carried in the playback token — so there
-is nothing to pay for. See [`alexa/README.md`](alexa/README.md) for deploying
-and submitting it.
+It runs on an Alexa-hosted Lambda, importing nothing outside the standard
+library and keeping no database — the play queue is recomputed from a seed
+carried in the playback token — so there is nothing to pay for. It is live in
+development as skill `amzn1.ask.skill.e8d62762-a354-4782-a62c-5283b8b07f43`.
+See [`alexa/README.md`](alexa/README.md) for deploying and submitting it.
 
 ## Run it locally
 
