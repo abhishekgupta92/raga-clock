@@ -1,0 +1,4 @@
+
+# The Alexa-hosted skill is its own git clone, created by `ask new`.
+# It has its own remote at CodeCommit and must not be nested in this repo.
+raag/
