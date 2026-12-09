@@ -1,0 +1,16 @@
+# Android build output and signing material — never commit these.
+# This repo is public, and android/ sits untracked in the working tree on
+# every branch, so a plain `git add -A` here would have published the Play
+# upload key and its password.
+android/build/
+android/app/build/
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/keystore.properties
+
+# Signing keys, anywhere in the tree. Keep these out of git entirely.
+*.jks
+*.keystore
+keystore.properties
+key.properties
