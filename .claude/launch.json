@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "raga-clock-android",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8301", "--directory", "/Users/sama/Desktop/raga-clock"],
+      "port": 8301
+    }
+  ]
+}
