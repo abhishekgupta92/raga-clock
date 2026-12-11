@@ -26,7 +26,8 @@ android {
         // YouTube player's WebView requirements.
         minSdk = 24
         targetSdk = 36
-        versionCode = 6
+        // CI passes -PversionCode=<one more than Play has seen> (see .github/workflows/play-internal.yml).
+        versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 6
         versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("en")

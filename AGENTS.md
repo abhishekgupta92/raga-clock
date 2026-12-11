@@ -1,0 +1,25 @@
+# Notes for coding agents and contributors
+
+This repo is **public**. Never commit `android/keystore.properties`, any `*.jks`, `raag/` (the Alexa-hosted skill's
+own clone) or `prompts-for-learning.md` (kept in a private repo). Check `git status` before every commit.
+
+Every YouTube `videoId` must come from a real search and verify via oEmbed: never invented.
+
+## Releasing the Android app (read before every push to main)
+
+Every push to `main` that touches `android/` publishes the app to Play internal testing
+(`.github/workflows/play-internal.yml`). Production is never released by a push: the user or a coding session starts
+it (Run workflow, tick "production", or `gh workflow run play-internal.yml -f production=true`) once a change is
+checked on internal testing. Keep version names slow: bump only the last number of `versionName` per production
+release.
+
+Testers see `android/store/release-notes.txt` as "What's new". So, in the same push as any app change:
+
+1. Look at what changed since the last release (the live internal release name ends with its commit, e.g.
+   `7 (1.1.0) 1a2b3c4`; `git log 1a2b3c4..HEAD` and `git diff 1a2b3c4..HEAD -- android/app/src/main`).
+2. Rewrite the text under the header of `android/store/release-notes.txt`: what changed for the listener, in plain,
+   friendly English. Short lines, max 500 characters, only things a listener can hear or see.
+3. Never use commit messages as notes. Never mention code, tools, builds, tests, commits, AI, Claude or any assistant.
+
+The release job fails if the app changed and the notes file did not, or if the notes break these rules.
+Details: `android/store/play-ci.md`.
