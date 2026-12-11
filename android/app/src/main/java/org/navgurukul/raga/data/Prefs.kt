@@ -2,6 +2,7 @@ package org.navgurukul.raga.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -36,6 +37,11 @@ class Prefs(private val context: Context) {
     val saved: Flow<List<Keep>> = context.dataStore.data.map { decode(it[KEY_SAVED]) }
     val recent: Flow<List<Keep>> = context.dataStore.data.map { decode(it[KEY_RECENT]) }
 
+    /** "Screen-off only": keep pools to recordings that can play with the screen off. */
+    val screenOffOnly: Flow<Boolean> = context.dataStore.data.map { it[KEY_SCREEN_OFF] ?: false }
+
+    suspend fun setScreenOffOnly(on: Boolean) = context.dataStore.edit { it[KEY_SCREEN_OFF] = on }
+
     suspend fun remember(entry: Keep) = context.dataStore.edit { prefs ->
         val current = decode(prefs[KEY_RECENT])
         val next = (listOf(entry) + current.filterNot { it.videoId == entry.videoId })
@@ -65,5 +71,6 @@ class Prefs(private val context: Context) {
         private const val RECENT_CAP = 30
         private val KEY_SAVED = stringPreferencesKey("saved")
         private val KEY_RECENT = stringPreferencesKey("recent")
+        private val KEY_SCREEN_OFF = booleanPreferencesKey("screen_off_only")
     }
 }

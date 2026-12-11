@@ -75,10 +75,15 @@ class CatalogRepository(private val context: Context) {
 
         // ---- by artist ------------------------------------------------------
         val artistBuckets = LinkedHashMap<String, MutableList<Track>>()
-        catalog.tracks.forEach { track ->
+        // YouTube recordings first: they define which artists get a page. The
+        // Archive's credits are uneven ("… and others", tape compilers), so an
+        // open recording only joins an artist who already has one, rather than
+        // spawning a page for every name on an old tape box.
+        val (youtube, open) = catalog.tracks.partition { !it.isOpenAudio }
+        (youtube + open).forEach { track ->
             track.artists.forEach { name ->
                 val key = artistKey(name)
-                if (key.isNotEmpty()) {
+                if (key.isNotEmpty() && (!track.isOpenAudio || key in artistBuckets)) {
                     val bucket = artistBuckets.getOrPut(key) { mutableListOf() }
                     // The same recording can be credited twice; keep it once.
                     if (bucket.none { it.videoId == track.videoId }) bucket.add(track)

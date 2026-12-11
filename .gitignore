@@ -16,3 +16,7 @@ android/keystore.properties
 *.keystore
 keystore.properties
 key.properties
+# Private prompt log: kept in a private repo, never here
+prompts-for-learning.md
+# The Alexa-hosted skill clone has its own remote
+raag/

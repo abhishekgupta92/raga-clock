@@ -119,7 +119,7 @@ private fun SectionHeading(label: String, icon: androidx.compose.ui.graphics.vec
 
 @Composable
 private fun KeepRow(entry: Keep, playing: Boolean, onOpen: (String) -> Unit) {
-    Column(
+    Row(
         Modifier
             .fillMaxWidth()
             .clickable { onOpen(entry.videoId) }
@@ -128,20 +128,25 @@ private fun KeepRow(entry: Keep, playing: Boolean, onOpen: (String) -> Unit) {
                 else Color.Transparent
             )
             .padding(vertical = 11.dp, horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            entry.title,
-            style = MaterialTheme.typography.titleMedium,
-            color = if (playing) MaterialTheme.colorScheme.primary else Color.White,
-            maxLines = 2,
-        )
-        if (entry.credit.isNotBlank()) {
+        Column(Modifier.weight(1f)) {
             Text(
-                entry.credit,
-                style = MaterialTheme.typography.bodyMedium,
-                color = TextMuted,
-                maxLines = 1,
+                entry.title,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (playing) MaterialTheme.colorScheme.primary else Color.White,
+                maxLines = 2,
             )
+            if (entry.credit.isNotBlank()) {
+                Text(
+                    entry.credit,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextMuted,
+                    maxLines = 1,
+                )
+            }
         }
+        // Open recordings are keyed "ia:…" (see Track.audio).
+        if (entry.videoId.startsWith("ia:")) ScreenOffMark()
     }
 }

@@ -96,8 +96,10 @@ private fun RagaClockRoot(vm: MainViewModel = viewModel()) {
                     if (destination != Destination.PLAYING) {
                         MiniPlayer(
                             track = state.track,
+                            audio = state.audio,
                             onOpen = { destination = Destination.PLAYING },
                             onShuffle = vm::shuffle,
+                            onToggle = vm::toggleAudio,
                         )
                     }
                     BottomBar(

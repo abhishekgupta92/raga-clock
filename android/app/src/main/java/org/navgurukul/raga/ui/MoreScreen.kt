@@ -111,9 +111,14 @@ fun MoreScreen() {
         Text("Where the music comes from", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(6.dp))
         Text(
-            "Every recording is streamed from YouTube in the official YouTube player. " +
-                "Raga Clock does not host, download, cache or modify any of it, and " +
-                "nothing plays in the background — leaving the app stops the music.",
+            "Most recordings are streamed from YouTube in the official YouTube player. " +
+                "Raga Clock does not host, download, cache or modify any of them, and they " +
+                "stop when you leave the app, as YouTube's rules require.\n\n" +
+                "Recordings marked with headphones come from the Internet Archive and are " +
+                "in the public domain or under Creative Commons licences, so they keep " +
+                "playing with the screen off. Each one shows its performer and licence, " +
+                "with a link to where it is archived. Turn on Screen-off only on the " +
+                "Playing screen to hear just those.",
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
         )

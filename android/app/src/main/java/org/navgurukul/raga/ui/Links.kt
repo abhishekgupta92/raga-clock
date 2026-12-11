@@ -30,12 +30,12 @@ private const val PITCH =
         "you're in. Free, no ads:"
 
 /** Hands the pick to the system share sheet. */
-fun Context.shareTrack(title: String, credit: String, videoId: String) {
+fun Context.shareTrack(title: String, credit: String, url: String) {
     val text = buildString {
         append("Right now on Raga Clock: ")
         append(title)
         if (credit.isNotBlank()) append(" — ").append(credit)
-        append('\n').append(youtubeWatchUrl(videoId))
+        append('\n').append(url)
         append("\n\n").append(PITCH)
         append('\n').append(URL_PLAY_STORE)
     }

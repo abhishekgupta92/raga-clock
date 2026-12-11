@@ -117,9 +117,15 @@ installs render them quite the same way.
 
 HOW IT PLAYS
 
-Everything streams from YouTube in the official YouTube player. Raga Clock does
-not host, download or modify any recording, and nothing plays in the background
-— leaving the app stops the music. An internet connection is required.
+Most recordings stream from YouTube in the official YouTube player, and those
+stop when you leave the app. Raga Clock does not host, download or modify any
+of them.
+
+Recordings marked with headphones are different: historic and contemporary
+performances from the Internet Archive, in the public domain or under Creative
+Commons licences, and they keep playing with the screen off, with controls on
+the lock screen. Every one credits its performer and licence. Turn on
+"Screen-off only" to hear just those. An internet connection is required.
 
 NO ACCOUNTS, NO TRACKING
 

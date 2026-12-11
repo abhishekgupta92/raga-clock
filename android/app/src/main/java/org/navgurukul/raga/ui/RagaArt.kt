@@ -7,7 +7,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.runtime.Composable
 import kotlin.math.PI
 import kotlin.math.sin
@@ -96,6 +100,22 @@ fun RagaArt(name: String, prahar: Int, modifier: Modifier = Modifier) {
     val safePrahar = if (prahar in Skies.indices) prahar else 5
     val character = characterOf(name, safePrahar)
     Canvas(modifier) { drawRagaArt(name, safePrahar, character) }
+}
+
+/**
+ * The same picture as an off-screen bitmap, for places Compose doesn't draw:
+ * the lock screen and the media notification, so they match the app.
+ */
+fun ragaArtBitmap(name: String, prahar: Int, width: Int = 640, height: Int = 640): ImageBitmap {
+    val safePrahar = if (prahar in Skies.indices) prahar else 5
+    val bitmap = ImageBitmap(width, height)
+    CanvasDrawScope().draw(
+        density = Density(1f),
+        layoutDirection = LayoutDirection.Ltr,
+        canvas = androidx.compose.ui.graphics.Canvas(bitmap),
+        size = Size(width.toFloat(), height.toFloat()),
+    ) { drawRagaArt(name, safePrahar, characterOf(name, safePrahar)) }
+    return bitmap
 }
 
 private fun DrawScope.drawRagaArt(name: String, prahar: Int, character: Character) {

@@ -26,8 +26,8 @@ android {
         // YouTube player's WebView requirements.
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 6
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("en")
     }
@@ -111,6 +111,12 @@ dependencies {
     // The official YouTube IFrame player, wrapped for Android. Playback must
     // stay inside this view: see the policy note in player/.
     implementation(libs.youtube.player.core)
+
+    // Openly licensed Internet Archive audio, and only that, plays through our
+    // own player in a media session, which is what lets it carry on with the
+    // screen off. YouTube never goes near this path.
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.session)
 
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation(libs.junit)

@@ -20,6 +20,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Share
@@ -49,6 +52,8 @@ import androidx.compose.ui.unit.dp
 import org.navgurukul.raga.MainViewModel
 import org.navgurukul.raga.UiState
 import org.navgurukul.raga.data.Track
+import org.navgurukul.raga.player.AudioStage
+import org.navgurukul.raga.player.AudioState
 import org.navgurukul.raga.player.YouTubeStage
 import org.navgurukul.raga.ui.theme.BorderColor
 import org.navgurukul.raga.ui.theme.Panel
@@ -74,17 +79,30 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
             .verticalScroll(rememberScrollState()),
     ) {
         // 16:9 stage at the top, the way every video app on Android does it.
-        YouTubeStage(
-            videoId = track.videoId,
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(16f / 9f)
-                .background(Color.Black),
-            onEnded = vm::shuffle,
-            onUnplayable = vm::shuffle,
-            onPlaying = vm::onPlaybackStarted,
-            onStuck = vm::onPlaybackStuck,
-        )
+        // Open recordings get the same slot, drawn rather than filmed.
+        val stageModifier = Modifier
+            .fillMaxWidth()
+            .aspectRatio(16f / 9f)
+            .background(Color.Black)
+        if (track.isOpenAudio) {
+            AudioStage(
+                track = track,
+                prahar = state.prahar,
+                audio = state.audio,
+                onToggle = vm::toggleAudio,
+                onSeek = vm::seekAudio,
+                modifier = stageModifier,
+            )
+        } else {
+            YouTubeStage(
+                videoId = track.videoId,
+                modifier = stageModifier,
+                onEnded = vm::shuffle,
+                onUnplayable = vm::shuffle,
+                onPlaying = vm::onPlaybackStarted,
+                onStuck = vm::onPlaybackStuck,
+            )
+        }
 
         // Without this the app sits on a black rectangle looking broken, which
         // is exactly how the skip loop presented before it was capped.
@@ -96,16 +114,22 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
                     .padding(horizontal = 20.dp, vertical = 14.dp),
             ) {
                 Text(
-                    "Playback isn't working on this device",
+                    if (track.isOpenAudio) "Couldn't reach the Internet Archive"
+                    else "Playback isn't working on this device",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Several recordings in a row failed to play, so Raga Clock stopped " +
-                        "skipping. Your connection may be blocking YouTube, or this device " +
-                        "may not support the embedded player. Tap Watch on YouTube to play " +
-                        "it there instead.",
+                    if (track.isOpenAudio) {
+                        "This recording wouldn't stream. Check your connection and tap " +
+                            "play to try again, or Shuffle for another."
+                    } else {
+                        "Several recordings in a row failed to play, so Raga Clock stopped " +
+                            "skipping. Your connection may be blocking YouTube, or this device " +
+                            "may not support the embedded player. Tap Watch on YouTube to play " +
+                            "it there instead."
+                    },
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted,
                 )
@@ -135,12 +159,29 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
             Spacer(Modifier.height(4.dp))
             Text(track.credit, style = MaterialTheme.typography.bodyLarge, color = TextMuted)
 
+            // Open recordings are shared under licences that ask for credit,
+            // so the credit sits with the music, not in a settings page.
+            track.audio?.let { audio ->
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "Internet Archive  ·  ${audio.licenceLabel}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = TextMuted,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { context.openLink(audio.source) }
+                        .padding(vertical = 4.dp),
+                )
+            }
+
             if (track.mood.isNotBlank()) {
                 Spacer(Modifier.height(12.dp))
                 Text(track.mood, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
             }
 
             Spacer(Modifier.height(20.dp))
+
+            ScreenOffFilter(state = state, onChange = vm::setScreenOffOnly)
 
             // Shuffle is the primary action — this is a discovery app.
             Button(
@@ -176,7 +217,13 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
                     Text(if (state.isSaved) "Saved" else "Save")
                 }
                 OutlinedButton(
-                    onClick = { context.shareTrack(track.title, track.credit, track.videoId) },
+                    onClick = {
+                        context.shareTrack(
+                            track.title,
+                            track.credit,
+                            track.audio?.source ?: youtubeWatchUrl(track.videoId),
+                        )
+                    },
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 48.dp),
@@ -192,7 +239,9 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
             Spacer(Modifier.height(10.dp))
 
             OutlinedButton(
-                onClick = { context.openLink(youtubeWatchUrl(track.videoId)) },
+                onClick = {
+                    context.openLink(track.audio?.source ?: youtubeWatchUrl(track.videoId))
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp),
@@ -201,7 +250,7 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
             ) {
                 Icon(Icons.Outlined.OpenInNew, contentDescription = null)
                 Spacer(Modifier.size(6.dp))
-                Text("Watch on YouTube")
+                Text(if (track.isOpenAudio) "View on Internet Archive" else "Watch on YouTube")
             }
 
             Spacer(Modifier.height(22.dp))
@@ -247,7 +296,7 @@ private fun PoolList(state: UiState, onPlay: (Track) -> Unit) {
                 // Inside a raga every title is that raga, so lead with the
                 // performer; elsewhere the piece is what distinguishes rows.
                 val leadsWithArtist = state.dimension == org.navgurukul.raga.BrowseDimension.RAGA
-                Column(
+                Row(
                     Modifier
                         .fillMaxWidth()
                         .clickable { onPlay(item) }
@@ -256,17 +305,26 @@ private fun PoolList(state: UiState, onPlay: (Track) -> Unit) {
                             else Color.Transparent
                         )
                         .padding(horizontal = 16.dp, vertical = 11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        if (leadsWithArtist) item.credit else item.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = if (playing) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurface,
-                    )
-                    val sub = if (leadsWithArtist) "" else item.credit
-                    if (sub.isNotBlank()) {
-                        Text(sub, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            if (leadsWithArtist) item.credit else item.title,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = if (playing) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurface,
+                        )
+                        // An archive tape's title says more than its credit does.
+                        val sub = when {
+                            !leadsWithArtist -> item.credit
+                            item.isOpenAudio -> item.title
+                            else -> ""
+                        }
+                        if (sub.isNotBlank()) {
+                            Text(sub, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
+                        }
                     }
+                    if (item.isOpenAudio) ScreenOffMark()
                 }
             }
         }
@@ -275,7 +333,13 @@ private fun PoolList(state: UiState, onPlay: (Track) -> Unit) {
 
 /** Docked above the bottom bar on every screen except Now Playing. */
 @Composable
-fun MiniPlayer(track: Track?, onOpen: () -> Unit, onShuffle: () -> Unit) {
+fun MiniPlayer(
+    track: Track?,
+    audio: AudioState,
+    onOpen: () -> Unit,
+    onShuffle: () -> Unit,
+    onToggle: () -> Unit,
+) {
     if (track == null) return
     Row(
         Modifier
@@ -298,6 +362,20 @@ fun MiniPlayer(track: Track?, onOpen: () -> Unit, onShuffle: () -> Unit) {
                 maxLines = 1,
             )
         }
+        // Open recordings play on while you browse, so they get a pause button
+        // here; YouTube's own controls live on its player.
+        if (track.isOpenAudio) {
+            val playing = audio.currentId == track.videoId && audio.isPlaying
+            Icon(
+                if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                contentDescription = if (playing) "Pause" else "Play",
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .clickable(onClick = onToggle)
+                    .padding(10.dp),
+            )
+        }
         Icon(
             Icons.Outlined.Shuffle,
             contentDescription = "Shuffle",
@@ -308,4 +386,49 @@ fun MiniPlayer(track: Track?, onOpen: () -> Unit, onShuffle: () -> Unit) {
                 .padding(10.dp),
         )
     }
+}
+
+/**
+ * "Screen-off only": narrow Shuffle to recordings that keep playing when the
+ * phone is locked. Shown only where a pool has some, and phrased as a filter on
+ * the same pool rather than a separate mode, so the app still feels like one
+ * catalogue.
+ */
+@Composable
+private fun ScreenOffFilter(state: UiState, onChange: (Boolean) -> Unit) {
+    val count = state.screenOffCount
+    if (count == 0) {
+        if (state.screenOffOnly) {
+            Text(
+                "Nothing here plays with the screen off yet, so Shuffle uses the whole pool.",
+                style = MaterialTheme.typography.bodySmall,
+                color = TextMuted,
+                modifier = Modifier.padding(bottom = 10.dp),
+            )
+        }
+        return
+    }
+    FilterChip(
+        selected = state.screenOffOnly,
+        onClick = { onChange(!state.screenOffOnly) },
+        label = {
+            Text(if (count == 1) "Screen-off only  ·  1 recording" else "Screen-off only  ·  $count recordings")
+        },
+        leadingIcon = {
+            Icon(Icons.Outlined.Headphones, contentDescription = null, modifier = Modifier.size(18.dp))
+        },
+        shape = RoundedCornerShape(18.dp),
+        modifier = Modifier.padding(bottom = 8.dp),
+    )
+}
+
+/** The small headphones mark on a recording that plays with the screen off. */
+@Composable
+fun ScreenOffMark() {
+    Icon(
+        Icons.Outlined.Headphones,
+        contentDescription = "Plays with the screen off",
+        tint = TextMuted,
+        modifier = Modifier.padding(start = 10.dp).size(18.dp),
+    )
 }

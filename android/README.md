@@ -34,13 +34,21 @@ The app embeds YouTube, so YouTube's [API Services Developer Policies][policies]
 apply. Three of them shape the design, and undoing any of them puts a Play
 listing at risk:
 
-- **No background playback.** III.I.9 prohibits playing content from a player
-  that is not on the current screen. `player/YouTubeStage.kt` ties the player to
-  the host lifecycle and pauses on `ON_STOP`; the manifest deliberately does not
-  request `FOREGROUND_SERVICE`, and there is no media notification or
-  lock-screen control. **Leaving the app stops the music. That is deliberate.**
-  This is the single biggest difference from what people expect of a music app,
-  and it is not fixable — it is the price of streaming YouTube.
+- **No background playback of YouTube.** III.I.9 prohibits playing content
+  from a player that is not on the current screen. `player/YouTubeStage.kt`
+  ties the player to the host lifecycle and pauses on `ON_STOP`. **Leaving the
+  app stops a YouTube recording. That is deliberate** and not fixable — it is
+  the price of streaming YouTube.
+
+  Background playback exists only for openly licensed Internet Archive
+  recordings (public domain / Creative Commons), which the app may stream
+  through its own player. They are the tracks with an `audio` block in
+  `catalog.json` and an `ia:` id; `player/PlaybackService.kt` (a Media3
+  `MediaSessionService`, the reason for `FOREGROUND_SERVICE_MEDIA_PLAYBACK`)
+  plays them and nothing else. Never hand it a YouTube recording. They come
+  from the Alexa skill's catalogue (`alexa/lambda/catalog.json` on `main`), and
+  `tools/audit_open_audio.py` scores each one's sound quality so
+  `tools/export_catalog.py` can leave out the poor ones.
 - **No downloads, no caching, no offline.** III.E.1. There is no offline mode
   and there must not be one.
 - **No hand-off to downloaders.** The website used to offer an "Open in NewPipe"
