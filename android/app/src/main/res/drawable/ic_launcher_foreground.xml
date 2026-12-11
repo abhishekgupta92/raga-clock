@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A crescent over a horizon: the app's own artwork language, drawn as a
+     vector so it scales to every density without shipping bitmaps. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Crescent moon, sitting inside the 72dp adaptive-icon safe zone. -->
+    <group>
+        <clip-path android:pathData="M34,30 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0" />
+        <path
+            android:fillColor="#FFC24B"
+            android:pathData="M18,14h32v32h-32z" />
+        <path
+            android:fillColor="#0D0D10"
+            android:pathData="M42,24 m-15,0 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0" />
+    </group>
+
+    <!-- Horizon ridges. -->
+    <path
+        android:fillColor="#B58CFF"
+        android:fillAlpha="0.85"
+        android:pathData="M22,74 Q38,58 54,70 Q70,80 86,66 L86,86 L22,86 Z" />
+    <path
+        android:fillColor="#6F8CFF"
+        android:fillAlpha="0.65"
+        android:pathData="M22,82 Q42,70 58,78 Q74,86 86,78 L86,86 L22,86 Z" />
+</vector>

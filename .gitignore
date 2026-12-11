@@ -1,11 +1,12 @@
+.claude/
 
 # The Alexa-hosted skill is its own git clone, created by `ask new`.
 # It has its own remote at CodeCommit and must not be nested in this repo.
 raag/
 
 # Android build output and signing material — never commit these.
-# android/ is untracked on this branch and held the Play upload key in the
-# clear, so a plain `git add -A` would have published it: this repo is public.
+# This repo is public, and android/ keeps the Play upload key's password in
+# keystore.properties, so a plain `git add -A` would publish it.
 android/build/
 android/app/build/
 android/.gradle/
