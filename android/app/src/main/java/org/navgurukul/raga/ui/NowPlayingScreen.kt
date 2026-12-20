@@ -253,6 +253,14 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
                 Text(if (track.isOpenAudio) "View on Internet Archive" else "Watch on YouTube")
             }
 
+            if (state.askForRating) {
+                Spacer(Modifier.height(16.dp))
+                RateCard(
+                    onRate = { vm.rateTapped(); context.rateOnPlay() },
+                    onLater = vm::rateLater,
+                )
+            }
+
             Spacer(Modifier.height(22.dp))
             PoolList(state = state, onPlay = vm::play)
             Spacer(Modifier.height(24.dp))
@@ -431,4 +439,30 @@ fun ScreenOffMark() {
         tint = TextMuted,
         modifier = Modifier.padding(start = 10.dp).size(18.dp),
     )
+}
+
+/** A quiet, dismissible nudge: one line, two buttons, no pop-up. */
+@Composable
+private fun RateCard(onRate: () -> Unit, onLater: () -> Unit) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Panel),
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Text(
+                "Enjoying Raga Clock? A rating on Play helps others find it.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Button(onClick = onRate, shape = RoundedCornerShape(24.dp)) { Text("Rate on Play") }
+                OutlinedButton(
+                    onClick = onLater,
+                    shape = RoundedCornerShape(24.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = TextMuted),
+                ) { Text("Not now") }
+            }
+        }
+    }
 }
