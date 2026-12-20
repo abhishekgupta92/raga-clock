@@ -27,7 +27,8 @@ fun Context.openLink(url: String) {
  */
 private const val PITCH =
     "Raga Clock plays the Hindustani classical raga that belongs to the hour " +
-        "you're in. Free, no ads:"
+        "you're in. Free, no ads.\n" +
+        "राग क्लॉक: हर पहर का अपना राग, मुफ़्त और बिना विज्ञापन:"
 
 /** Hands the pick to the system share sheet. */
 fun Context.shareTrack(title: String, credit: String, url: String) {
@@ -63,3 +64,13 @@ const val URL_PRIVACY = "https://abhishekgupta92.github.io/raga-clock/privacy.ht
 const val URL_PLAY_STORE = "https://play.google.com/store/apps/details?id=org.navgurukul.raga"
 
 fun youtubeWatchUrl(videoId: String) = "https://www.youtube.com/watch?v=$videoId"
+
+/** Opens the app's own Play page, where a rating is left. */
+fun Context.rateOnPlay() {
+    val market = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=org.navgurukul.raga"))
+    try {
+        startActivity(market)
+    } catch (_: ActivityNotFoundException) {
+        openLink(URL_PLAY_STORE)
+    }
+}

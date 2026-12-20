@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -42,6 +43,26 @@ class Prefs(private val context: Context) {
 
     suspend fun setScreenOffOnly(on: Boolean) = context.dataStore.edit { it[KEY_SCREEN_OFF] = on }
 
+    /** The quiet "Rate on Play" card: counts opens and recordings played, on the device only. */
+    val rateAsk: Flow<RateAsk> = context.dataStore.data.map { readRate(it) }
+
+    suspend fun updateRate(change: (RateAsk) -> RateAsk) = context.dataStore.edit { prefs ->
+        val next = change(readRate(prefs))
+        prefs[KEY_RATE_SESSIONS] = next.sessions
+        prefs[KEY_RATE_DONE] = next.done
+        prefs[KEY_RATE_RATED] = next.rated
+        prefs[KEY_RATE_NOT_NOW] = next.notNow
+        prefs[KEY_RATE_NEXT_AT] = next.nextAt
+    }
+
+    private fun readRate(p: Preferences) = RateAsk(
+        sessions = p[KEY_RATE_SESSIONS] ?: 0,
+        done = p[KEY_RATE_DONE] ?: 0,
+        rated = p[KEY_RATE_RATED] ?: false,
+        notNow = p[KEY_RATE_NOT_NOW] ?: 0,
+        nextAt = p[KEY_RATE_NEXT_AT] ?: 0,
+    )
+
     suspend fun remember(entry: Keep) = context.dataStore.edit { prefs ->
         val current = decode(prefs[KEY_RECENT])
         val next = (listOf(entry) + current.filterNot { it.videoId == entry.videoId })
@@ -72,5 +93,10 @@ class Prefs(private val context: Context) {
         private val KEY_SAVED = stringPreferencesKey("saved")
         private val KEY_RECENT = stringPreferencesKey("recent")
         private val KEY_SCREEN_OFF = booleanPreferencesKey("screen_off_only")
+        private val KEY_RATE_SESSIONS = intPreferencesKey("rate_sessions")
+        private val KEY_RATE_DONE = intPreferencesKey("rate_done")
+        private val KEY_RATE_RATED = booleanPreferencesKey("rate_rated")
+        private val KEY_RATE_NOT_NOW = intPreferencesKey("rate_not_now")
+        private val KEY_RATE_NEXT_AT = intPreferencesKey("rate_next_at")
     }
 }

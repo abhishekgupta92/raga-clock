@@ -14,6 +14,7 @@ import org.navgurukul.raga.data.CatalogRepository
 import org.navgurukul.raga.data.Collection
 import org.navgurukul.raga.data.Keep
 import org.navgurukul.raga.data.Prefs
+import org.navgurukul.raga.data.RateAsk
 import org.navgurukul.raga.data.Track
 import org.navgurukul.raga.player.AudioState
 import org.navgurukul.raga.player.OpenAudioPlayer
@@ -38,6 +39,8 @@ data class UiState(
     val audio: AudioState = AudioState(),
     /** Keep pools to recordings that carry on with the screen off. */
     val screenOffOnly: Boolean = false,
+    /** Whether to show the quiet "Rate on Play" card. */
+    val askForRating: Boolean = false,
 ) {
     /** Everything in the selected collection, whatever the filter says. */
     val fullPool: List<Track> get() = selected?.tracks.orEmpty()
@@ -116,6 +119,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }.collect { (saved, recent, off) ->
                 _state.update { it.copy(saved = saved, recent = recent, screenOffOnly = off) }
             }
+        }
+        viewModelScope.launch {
+            // One open per launch, counted before the card's state is read.
+            prefs.updateRate { it.opened() }
+            prefs.rateAsk.collect { r -> _state.update { it.copy(askForRating = r.shouldAsk) } }
         }
         viewModelScope.launch {
             audio.state.collect { a -> _state.update { it.copy(audio = a) } }
@@ -223,6 +231,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** "Rate on Play" tapped: never ask again. */
+    fun rateTapped() {
+        viewModelScope.launch { prefs.updateRate { it.rate() } }
+    }
+
+    /** "Not now": wait five more opens. */
+    fun rateLater() {
+        viewModelScope.launch { prefs.updateRate { it.later() } }
+    }
+
     fun setQuery(q: String) {
         _state.update { it.copy(query = q) }
     }
@@ -245,7 +263,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun remember(track: Track) {
-        viewModelScope.launch { prefs.remember(track.toKeep()) }
+        viewModelScope.launch {
+            prefs.remember(track.toKeep())
+            prefs.updateRate { it.didSomething() }
+        }
     }
 
     private fun paletteFor(collection: Collection?, track: Track?): Int {
