@@ -2,7 +2,8 @@
 #  1. Unit tests, including Robolectric screen tests (no emulator; LaunchSmokeTest opens the first screen).
 #  2. A real Android emulator on GitHub's runner: install the debug build, open it, let the monkey tap around,
 #     fail on any crash or freeze (tools/device_smoke.sh). Free here because this repo is public.
-# Real-phone checks run on Firebase Test Lab before each production release (play-internal.yml).
+# Real-phone checks run on Firebase Test Lab before each production release (play-internal.yml). To run one by hand:
+# Actions -> Device tests -> Run workflow -> tick "real_phone" (uses one of the ~5 free runs a day shared by all apps).
 name: Device tests
 
 on:
@@ -12,6 +13,11 @@ on:
     branches: [main]
     paths: ["android/**", "tools/device_smoke.sh", ".github/workflows/device-tests.yml"]
   workflow_dispatch:
+    inputs:
+      real_phone:
+        description: "Also run the debug build on a real phone in Firebase Test Lab (free quota: ~5 a day, all apps)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -69,3 +75,21 @@ jobs:
         with:
           name: emulator-smoke
           path: smoke/
+
+  real-phone:
+    if: github.event_name == 'workflow_dispatch' && inputs.real_phone
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the debug app
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Real-phone check on Firebase Test Lab
+        env:
+          TEST_LAB_KEY: ${{ secrets.FIREBASE_TEST_LAB }}
+        run: bash tools/test_lab.sh android/app/build/outputs/apk/debug/app-debug.apk
