@@ -15,6 +15,7 @@ on:
       - "android/store/release-notes.txt"
       - "tools/play_release.py"
       - "tools/release_notes.py"
+      - "tools/test_lab.sh"
       - ".github/workflows/play-internal.yml"
   workflow_dispatch:
     inputs:
@@ -104,6 +105,17 @@ jobs:
         with:
           name: raga-clock-${{ steps.version.outputs.code }}
           path: android/app/build/outputs/bundle/release/app-release.aab
+
+      # Org rule: before production, a real phone on Firebase Test Lab opens the release build and its Robo crawler
+      # taps through it. A crash blocks production. Free quota (about 5 real-phone runs a day for all our apps): when
+      # it is used up the step warns and production goes ahead. Details in tools/test_lab.sh.
+      - uses: google-github-actions/setup-gcloud@v2
+        if: inputs.production
+      - name: Real-phone check on Firebase Test Lab (production only)
+        if: inputs.production
+        env:
+          TEST_LAB_KEY: ${{ secrets.FIREBASE_TEST_LAB }}
+        run: bash tools/test_lab.sh android/app/build/outputs/bundle/release/app-release.aab
 
       - name: Release to internal testing (and production when asked)
         if: env.PLAY_SERVICE_ACCOUNT != ''
