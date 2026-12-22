@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "791325187861",
+    "project_id": "raga-clock",
+    "storage_bucket": "raga-clock.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:791325187861:android:3b3318be7f254946b1531c",
+        "android_client_info": {
+          "package_name": "org.navgurukul.raga"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZEYhDAtURG7xwcb_gZ8rkxRsm2QDGb-A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
