@@ -137,10 +137,8 @@ automated from here. The account owner must:
 2. Create the app and complete the listing: title, short and full description,
    a 512×512 icon, a 1024×500 feature graphic and at least two phone
    screenshots.
-3. Fill in the **Data safety** form. The honest answers are: no data collected,
-   no data shared, data is not encrypted in transit *by this app* because it
-   collects none, and users cannot request deletion because there is nothing
-   stored off-device. Note separately that YouTube's embedded player handles its
+3. Fill in the **Data safety** form with the answers in `STORE_LISTING.md`:
+   anonymous usage counts are collected and nothing is shared. Note separately that YouTube's embedded player handles its
    own data under Google's policy.
 4. Provide the privacy policy URL:
    `https://abhishekgupta92.github.io/raga-clock/privacy.html` — move this to a

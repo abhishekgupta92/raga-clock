@@ -62,7 +62,7 @@ it at two in the morning and you get Malkauns, Darbari Kanada, Bageshri. The
 colours of the app shift with the hour too — peach and indigo at dawn, burnt
 orange at dusk, a crescent on near-black after midnight.
 
-No sign-in, no accounts, no tracking. Free, and always will be.
+No sign-in, no accounts. Free, and always will be.
 
 THE PRAHAR SYSTEM
 
@@ -127,11 +127,12 @@ Commons licences, and they keep playing with the screen off, with controls on
 the lock screen. Every one credits its performer and licence. Turn on
 "Screen-off only" to hear just those. An internet connection is required.
 
-NO ACCOUNTS, NO TRACKING
+NO ACCOUNTS
 
-There is no sign-in and no analytics. What you save stays on your device and is
-never sent anywhere. The app asks for internet access and nothing else — no
-location, no contacts, no storage.
+There is no sign-in. What you save and what you played stay on your device. We
+count anonymous usage, such as how many recordings are played or fail to play,
+but never which ones, to improve the app. You can turn that off under More. The
+app never asks for your location, contacts or files.
 
 Raga Clock sells no advertising and earns nothing from you. YouTube may show
 its own ad before a recording, exactly as it would on YouTube itself; that is
@@ -158,7 +159,7 @@ each of which is its own long-tail search.
 
 ## Release notes
 
-For **1.0.4** (production launch):
+For **1.0.4** (production launch; written before 1.1.1 added anonymous usage counts):
 
 ```
 <en-IN>
@@ -194,17 +195,27 @@ second, where it is still visible without scrolling the listing.
 
 Written against the source, not guessed.
 
-**Does your app collect or share any of the required user data types?** → **No**
+**Does your app collect or share any of the required user data types?** → **Yes** (collected only; nothing is shared)
 
-No sign-in, no analytics SDK, no advertising SDK, no crash reporter. Saved items
-and recently-played live in DataStore on the device and are never transmitted.
+| Data type | Collected | Shared | Ephemeral | Required or optional | Purpose |
+|---|---|---|---|---|---|
+| App activity > App interactions (the counts below) | Yes | No | No | Optional (switch under More) | Analytics |
+| Device or other IDs (random app-install ID; not the advertising ID or Android ID) | Yes | No | No | Optional | Analytics |
+| Location > Approximate location (country and city Google works out from the internet address) | Yes | No | No | Optional | Analytics |
+
+Counts, sent with Google Analytics for Firebase (a service provider): `recording_played`, `playback_failed`,
+`recording_saved` and `recording_shared` (from YouTube or the Internet Archive, never which recording),
+`collection_opened` (prahar, raga, artist or Kabir, never which one), and Google's own counts of installs, opens,
+updates and screens. Kept for 2 months.
+
+No sign-in, no advertising SDK, no crash reporter. Saved items and recently-played live in DataStore on the device
+and are never transmitted.
 
 **Is all of the user data collected by your app encrypted in transit?**
-→ Not applicable — no data is collected.
+→ Yes (HTTPS).
 
 **Do you provide a way for users to request that their data is deleted?**
-→ Not applicable — nothing is stored off-device. Clearing app data or
-uninstalling removes everything.
+→ No. The counts can't be linked to a person. Clearing app data or uninstalling removes what is on the device.
 
 > The embedded YouTube player and the Wikimedia image requests handle their own
 > data under Google's and Wikimedia's policies. The Data safety form covers data

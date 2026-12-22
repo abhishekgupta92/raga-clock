@@ -23,10 +23,12 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -35,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import org.navgurukul.raga.Analytics
 import org.navgurukul.raga.ui.theme.Panel
 import org.navgurukul.raga.ui.theme.TextMuted
 
@@ -126,6 +129,7 @@ fun MoreScreen() {
         Spacer(Modifier.height(20.dp))
         HorizontalDivider(color = MaterialTheme.colorScheme.outline)
 
+        UsageSwitch()
         LinkRow("Send feedback") { showFeedback = true }
         LinkRow("Share Raga Clock") { context.shareApp() }
         LinkRow("YouTube Terms of Service") { context.openLink(URL_YT_TERMS) }
@@ -140,6 +144,32 @@ fun MoreScreen() {
             color = TextMuted.copy(alpha = 0.7f),
         )
         Spacer(Modifier.height(28.dp))
+    }
+}
+
+/** The switch for anonymous usage counts ([Analytics]): on until the listener turns it off. */
+@Composable
+private fun UsageSwitch() {
+    val context = LocalContext.current
+    var on by remember { mutableStateOf(Analytics.isOn(context)) }
+    fun set(value: Boolean) { on = value; Analytics.setOn(context, value) }
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable { set(!on) }
+            .padding(vertical = 15.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text("Share anonymous usage", style = MaterialTheme.typography.bodyLarge, color = Color.White)
+            Text(
+                "Counts recordings played, saved and shared, and whether they failed to play. Never which ones.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextMuted,
+            )
+        }
+        Switch(on, ::set)
     }
 }
 

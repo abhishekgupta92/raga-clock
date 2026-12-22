@@ -7,6 +7,13 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Anonymous usage counts go to Google Analytics for Firebase, set up by app/google-services.json (not a secret).
+// Without the file the app still builds and sends nothing.
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+
+// The debug build has its own package name (.debug), which the Firebase project doesn't know: it sends nothing.
+tasks.matching { it.name == "processDebugGoogleServices" }.configureEach { enabled = false }
+
 // Release signing is read from keystore.properties, which is gitignored and
 // never committed. Without it the release build is simply unsigned, so a
 // missing keystore cannot silently produce an unsignable artifact.
@@ -28,7 +35,7 @@ android {
         targetSdk = 36
         // CI passes -PversionCode=<one more than Play has seen> (see .github/workflows/play-internal.yml).
         versionCode = (project.findProperty("versionCode") as String?)?.toInt() ?: 6
-        versionName = "1.1.0"
+        versionName = "1.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         resourceConfigurations += listOf("en")
     }
@@ -123,6 +130,12 @@ dependencies {
     // screen off. YouTube never goes near this path.
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.session)
+
+    // Anonymous usage counts (Analytics.kt), without the advertising ID library.
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics) {
+        exclude(group = "com.google.android.gms", module = "play-services-ads-identifier")
+    }
 
     debugImplementation(libs.androidx.ui.tooling)
     testImplementation(libs.junit)
