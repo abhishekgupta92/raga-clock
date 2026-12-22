@@ -13,3 +13,6 @@
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
+
+# Google Analytics for Firebase looks for the advertising ID library, which is left out on purpose.
+-dontwarn com.google.android.gms.ads.identifier.**

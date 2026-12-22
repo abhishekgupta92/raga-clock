@@ -223,6 +223,7 @@ fun NowPlayingScreen(state: UiState, vm: MainViewModel) {
                             track.credit,
                             track.audio?.source ?: youtubeWatchUrl(track.videoId),
                         )
+                        vm.onShared(track)
                     },
                     modifier = Modifier
                         .weight(1f)

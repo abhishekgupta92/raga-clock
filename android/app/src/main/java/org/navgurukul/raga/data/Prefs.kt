@@ -27,7 +27,7 @@ data class Keep(
 /**
  * Saved items and recently played, on the device only.
  *
- * Nothing here is sent anywhere — see the privacy policy. The cap exists so the
+ * None of these lists is sent anywhere — see the privacy policy. The cap exists so the
  * recent list cannot grow without bound.
  */
 class Prefs(private val context: Context) {

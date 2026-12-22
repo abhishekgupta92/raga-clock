@@ -5,6 +5,12 @@ own clone) or `prompts-for-learning.md` (kept in a private repo). Check `git sta
 
 Every YouTube `videoId` must come from a real search and verify via oEmbed: never invented.
 
+Privacy (Android app): no accounts, no ads. The one thing the app sends to us is anonymous usage counts with Google
+Analytics for Firebase (`android/.../Analytics.kt`): listed event names, whole numbers and fixed words, never which
+recording, raga or artist, or what someone searched for. People can turn it off under More. The advertising ID, Android
+ID and ad settings stay off; no other analytics, ads or tracking library. A new event goes in `privacy.html` and
+`android/STORE_LISTING.md` (Data safety) first. The website and the Alexa skill have no analytics.
+
 ## Releasing the Android app (read before every push to main)
 
 Every push to `main` that touches `android/` publishes the app to Play internal testing

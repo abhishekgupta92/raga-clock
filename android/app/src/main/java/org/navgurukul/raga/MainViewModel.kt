@@ -77,7 +77,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         context = app,
         scope = viewModelScope,
         onAdvanced = ::onAudioAdvanced,
-        onFailed = { _state.update { it.copy(playbackStuck = true) } },
+        onFailed = { onPlaybackStuck() },
     )
 
     init {
@@ -150,6 +150,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun select(collection: Collection) {
         _state.update { it.copy(selected = collection) }
+        Analytics.event(getApplication<Application>(), "collection_opened", "group" to _state.value.dimension.name.lowercase())
         _state.value.pool.randomOrNull()?.let(::play)
     }
 
@@ -221,6 +222,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The player gave up after repeated failures. */
     fun onPlaybackStuck() {
+        if (!_state.value.playbackStuck) _state.value.track?.let { count("playback_failed", it) }
         _state.update { it.copy(playbackStuck = true) }
     }
 
@@ -247,7 +249,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun toggleSaved() {
         val track = _state.value.track ?: return
+        if (!_state.value.isSaved) count("recording_saved", track)
         viewModelScope.launch { prefs.toggleSaved(track.toKeep()) }
+    }
+
+    /** The share sheet was opened for [track]. */
+    fun onShared(track: Track) = count("recording_shared", track)
+
+    /** An anonymous count that says only where the recording comes from, never which one it is. */
+    private fun count(event: String, track: Track) {
+        Analytics.event(getApplication<Application>(), event, "source" to if (track.isOpenAudio) "archive" else "youtube")
     }
 
     /** Open something from Library — it may not be in the current pool. */
@@ -263,6 +274,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun remember(track: Track) {
+        count("recording_played", track)
         viewModelScope.launch {
             prefs.remember(track.toKeep())
             prefs.updateRate { it.didSomething() }

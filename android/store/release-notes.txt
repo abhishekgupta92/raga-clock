@@ -7,7 +7,7 @@
 Music that keeps playing with the screen off.
 
 • Recordings marked with headphones carry on when you lock your phone.
+• New: we now count anonymous usage, like recordings played, to improve the app. Never which ones. Turn it off under More.
 • 175 Internet Archive performances across 57 ragas, each credited.
-• New: sharing now adds a line in Hindi and the app link.
-• New: after a few listens, a small card asks for a rating. Not now waits.
+• After a few listens, a small card asks for a rating.
 • Send feedback is under More.

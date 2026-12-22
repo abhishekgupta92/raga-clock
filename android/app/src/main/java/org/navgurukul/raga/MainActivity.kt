@@ -59,6 +59,7 @@ class MainActivity : ComponentActivity() {
         // back so nothing ends up underneath them.
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        Analytics.applyChoice(this)
         setContent { RagaClockRoot() }
     }
 }
