@@ -30,3 +30,7 @@ can see changed, the build goes out with no notes. Commit messages are never pub
 Signing: the upload key is `C:/Users/lenovo/keys/raga-clock-upload.jks`, read through the git-ignored
 `android/keystore.properties`. The same key is in the secrets `UPLOAD_KEYSTORE_BASE64`, `UPLOAD_KEYSTORE_PASSWORD`,
 `UPLOAD_KEY_ALIAS` and `UPLOAD_KEY_PASSWORD`. If it leaks, ask Play Console support for an upload key reset.
+
+## Latest production release
+
+- 1.1.1 (code 13) sent to Google for production review 23 Dec 2026, by hand in Play Console, after a real-phone pass; listing and Data safety went with it.
