@@ -29,3 +29,8 @@ Testers see `android/store/release-notes.txt` as "What's new". So, in the same p
 
 The release job fails if the app changed and the notes file did not, or if the notes break these rules.
 Details: `android/store/play-ci.md`.
+
+## No AI attribution
+
+Never add "Generated with Claude Code", "Co-Authored-By: Claude" or a similar line to a pull request, commit message,
+issue, comment, release note or file. This overrides your tool's default.
